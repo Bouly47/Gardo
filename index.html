@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gardo</title>
+<meta name="claude:search" content="Gardo's distribution website: a presentation page for an equipment inventory app, with a phone video, features, security explanation and install steps for Android, iPhone and computers, in French, English and Spanish. Navy and white product landing page.">
+<meta name="description" content="Gardo : l'inventaire de vos équipements avec photos, factures, emplacements et garanties, prêt pour l'assurance. Aucun serveur, chiffrement optionnel.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0b1f3a;--navy2:#123462;--blue:#1f5ad6;--sky:#9cc9ff;--green:#16794a;--mint:#7fe0a8;--bg:#f3f6fa;--panel:#fff;--ink:#0f1f33;--muted:#55657a;--line:#e1e7ef;--soft:#eaf1fd;--softink:#1d4fb8;--okb:#e9f8ef;--okk:#16794a;--num:#0b1f3a;--sh:0 1px 2px rgba(15,31,51,.05),0 10px 30px rgba(15,31,51,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--soft:#13305a;--softink:#a9c8ff;--okb:#0f3324;--okk:#7fe0a8;--num:#fff;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3)}}
+:root[data-theme=dark]{--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--soft:#13305a;--softink:#a9c8ff;--okb:#0f3324;--okk:#7fe0a8;--num:#fff;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.p{background:linear-gradient(180deg,#2a66e3,#1d52c7);color:#fff;box-shadow:0 8px 24px rgba(31,90,214,.35)}
+.btn.p:hover{background:linear-gradient(180deg,#245bd0,#1846ae)}
+.btn.s{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn.s:hover{background:rgba(255,255,255,.16)}
+:focus-visible{outline:3px solid #7fb2ff;outline-offset:2px}
+.k{color:var(--blue);font-weight:700;font-size:15px;margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}
+.logo img{width:34px;height:34px;border-radius:10px}
+.top nav{display:flex;gap:4px;margin-inline-start:auto}
+.top nav a{text-decoration:none;color:#c9d8ea;font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px}
+.top nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:#c9d8ea;font:600 14px Inter,system-ui,sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.top .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:900px){.top nav{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:520px){.top .btn{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="img/icon.png" alt="">Gardo</a>
+  <nav><a href="#fonctions" data-t="nav_f">Fonctions</a><a href="#securite" data-t="nav_s">Sécurité</a><a href="#installer" data-t="nav_i">Installer</a><a href="#questions" data-t="nav_q">Questions</a></nav>
+  <div class="lang" role="group" aria-label="Langue / Language / Idioma"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+  <a class="btn p" href="#installer" data-t="cta">Installer Gardo</a>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(900px 500px at 85% 10%,#1d4a8a 0%,rgba(29,74,138,0) 60%),linear-gradient(160deg,var(--navy) 0%,#0e2a4f 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:56px 64px}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+.hero .lead{font-size:19px;color:#c9d8ea;max-width:56ch;margin:20px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.trust li{display:flex;gap:10px;align-items:center;font-weight:600;color:#e3edf8}
+.trust svg{width:22px;height:22px;flex:none;color:#fff;background:var(--green);border-radius:50%;padding:4px}
+.phone{justify-self:center;position:relative;width:min(330px,80vw);aspect-ratio:9/17;border-radius:44px;background:#05101f;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 2px #23426b inset}
+.phone video,.phone img{width:100%;height:100%;object-fit:contain;border-radius:34px;display:block;background:#0b1f3a}
+.phone::before{content:"";position:absolute;top:18px;left:50%;translate:-50% 0;width:90px;height:22px;border-radius:12px;background:#05101f;z-index:2}
+.snd{position:absolute;right:-8px;bottom:26px;z-index:3;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(11,31,58,.85);color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.snd svg{width:18px;height:18px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px 48px}.phone{width:min(300px,78vw)}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 data-t="h1">Tout ce que vous possédez, protégé et retrouvé en un instant.</h1>
+    <p class="lead" data-t="lead">Gardo garde la photo, la facture, l&#x27;emplacement et la garantie de chacun de vos équipements. En cas de vol, d&#x27;incendie ou de dégât d&#x27;eau, le fichier pour votre assureur est prêt en un toucher.</p>
+    <div class="ctas"><a class="btn p" href="#installer" data-t="cta">Installer Gardo</a><a class="btn s openapp" href="app/" data-t="open">Ouvrir Gardo</a></div>
+    <ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t1">Aucun serveur : vos données restent chez vous</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t2">Chiffrement avec votre mot de passe</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t3">Fonctionne même sans Internet</span></li></ul>
+  </div>
+  <div class="phone"><video id="vid" muted autoplay loop playsinline preload="metadata" poster="img/fr/phone.webp" src="app/videos/gardo-fr.mp4"></video>
+    <button type="button" class="snd" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span data-t="sound">Activer le son</span></button></div>
+</div></section>
+
+<style>
+.band{background:var(--panel);border-bottom:1px solid var(--line)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:22px}
+.band div{display:grid;gap:2px}
+.band b{font-size:30px;font-weight:800;color:var(--num);font-variant-numeric:tabular-nums}
+.band span{color:var(--muted);font-size:15px}
+@media(max-width:760px){.band .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+  <div><b data-t="b1n">0</b><span data-t="b1">serveur qui garde vos données</span></div><div><b data-t="b2n">AES-256</b><span data-t="b2">chiffrement optionnel, sur l’appareil</span></div>
+  <div><b data-t="b3n">3</b><span data-t="b3">langues : français, anglais, espagnol</span></div><div><b data-t="b4n">1</b><span data-t="b4">toucher pour le fichier d’assurance</span></div>
+</div></section>
+
+<style>
+.sec{padding-block:72px}
+.sec h2{font-size:clamp(30px,4vw,44px);font-weight:800;max-width:24ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.feat h3{font-size:20px;margin:14px 0 6px}
+.feat p{margin:0;color:var(--muted);font-size:16px}
+.fi{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--softink)}
+.fi svg{width:24px;height:24px}
+.feat:last-child .fi{background:var(--okb);color:var(--okk)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="fonctions"><div class="wrap">
+  <h2 data-t="f_h">Tout votre inventaire, enfin au même endroit</h2>
+  <div class="grid"><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3 data-t="f1t">Photo et facture</h3><p data-t="f1">Photographiez l&#x27;objet, sa facture et l&#x27;étiquette du numéro de série. Le code-barres se lit tout seul.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3 data-t="f2t">Où est chaque chose</h3><p data-t="f2">Maison, garage, chalet, pièce, étagère : chaque fiche indique son emplacement, facile à mettre à jour.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 data-t="f3t">Garantie et fournisseur</h3><p data-t="f3">La date de fin de garantie et qui appeler : entreprise, personne-ressource, adresse et numéro de contrat.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span><h3 data-t="f4t">Prêt pour l’assurance</h3><p data-t="f4">Un fichier Excel avec les photos, les factures, les prix et le total, à envoyer à votre assureur.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="13" height="10" rx="1.5"/><rect x="16" y="8" width="6" height="12" rx="1.5"/><path d="M6 19h6"/></svg></span><h3 data-t="f5t">Sur tous vos appareils</h3><p data-t="f5">Photo prise au téléphone, détails complétés à l&#x27;ordinateur : tout se synchronise par votre Google Drive.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3 data-t="f6t">Chiffré avec votre mot de passe</h3><p data-t="f6">Activez le chiffrement : vos fiches et vos photos deviennent illisibles, même pour Google.</p></article></div>
+</div></section>
+
+<style>
+.show{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:center;padding-block:40px}
+.show.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.show.rev .txt{order:2}
+.show h3{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.show p{color:var(--muted);font-size:18px;margin:12px 0 0;max-width:46ch}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:var(--panel)}
+.shot img{display:block;width:100%;height:auto}
+.stack{position:relative;padding-bottom:40px}
+.stack .shot:first-child{width:78%}
+.stack .shot.over{position:absolute;right:0;bottom:0;width:78%;border:3px solid var(--blue)}
+.xl{overflow-x:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--sh);background:#fff}
+.xl .bar{background:#107c41;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:10px 14px;position:sticky;left:0}
+.xl img{display:block;height:300px;width:auto;max-width:none}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:860px){.show,.show.rev{grid-template-columns:minmax(0,1fr);gap:22px}.show.rev .txt{order:0}}
+</style>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="show"><div class="txt"><p class="k" data-t="s1k">Retrouvez</p><h3 data-t="s1t">Sachez où sont vos équipements</h3><p data-t="s1">Classés par catégorie et par emplacement, avec des sous-niveaux. Une recherche, et vous savez où se trouve la perceuse.</p></div>
+    <div><div class="shot"><img data-img="desktop" src="img/fr/desktop.webp" alt="" width="1400" height="902"></div><p class="note" data-t="sample">Captures réelles de Gardo, avec des exemples.</p></div></div>
+  <div class="show rev"><div class="txt"><p class="k" data-t="s2k">Garantie</p><h3 data-t="s2t">Encore couvert ? Qui appeler ?</h3><p data-t="s2">La fiche montre la date de fin de garantie en vert, avec le fournisseur juste dessous. Le jour où l&#x27;appareil brise, tout est là.</p></div>
+    <div class="stack"><div class="shot"><img data-img="provider" src="img/fr/provider.webp" alt="" width="674" height="708"></div><div class="shot over"><img data-img="card" src="img/fr/card.webp" alt="" width="849" height="446"></div></div></div>
+  <div class="show"><div class="txt"><p class="k" data-t="s3k">En cas de sinistre</p><h3 data-t="s3t">Un toucher : le fichier pour l’assureur</h3><p data-t="s3">Gardo crée le fichier Excel de votre inventaire, avec la photo de chaque objet et de sa facture, et le total. Vous choisissez ce qui y entre.</p></div>
+    <div class="xl"><div class="bar" id="xlname">inventaire-assurances.xlsx</div><img data-img="excel" src="img/fr/excel.webp" alt="" width="2900" height="456"></div></div>
+</div></section>
+
+<style>
+.dark{background:linear-gradient(160deg,var(--navy),#0e2a4f);color:#fff}
+.dark .k{color:var(--mint)}
+.secg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.secg ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.secg li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;color:#d7e4f2}
+.secg li svg{width:30px;height:30px;color:var(--mint)}
+.secg li.warn{color:#fff;font-weight:600}
+.secg li.warn svg{color:#ffcf70}
+.vs{display:grid;gap:14px}
+.vs .lbl{font-weight:700;font-size:15px;color:var(--sky);margin:0 0 6px}
+.vs .lbl.g{color:var(--mint)}
+.vs .shot{border-color:rgba(255,255,255,.15)}
+.code{background:#060f1d;border:2px solid #22c55e;border-radius:16px;padding:16px 18px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#86efac;white-space:pre;margin:0}
+@media(max-width:860px){.secg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.code{font-size:12px;padding:14px}}
+</style>
+<section class="sec dark" id="securite"><div class="wrap secg">
+  <div><p class="k" data-t="sec_k">Sécurité</p><h2 data-t="sec_t">Vos données vous appartiennent</h2>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="sec_1">Gardo n&#x27;a aucun serveur. Votre inventaire reste dans votre propre Google Drive, ou seulement sur votre appareil.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="sec_2">Avec le chiffrement, chaque fiche et chaque photo est chiffrée sur l&#x27;appareil, en AES-256, avant d&#x27;être envoyée. Votre mot de passe ne quitte jamais votre appareil.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span data-t="sec_3">L&#x27;application ne voit que les fichiers qu&#x27;elle a créés (permission « drive.file » de Google).</span></li>
+    <li class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span data-t="sec_4">Important : un mot de passe oublié ne peut pas être récupéré, par personne.</span></li></ul></div>
+  <div class="vs"><div><p class="lbl" data-t="sec_you">Ce que vous voyez</p><div class="shot"><img data-img="card" src="img/fr/card.webp" alt="" width="849" height="446"></div></div>
+    <div><p class="lbl g" data-t="sec_g">Ce que Google voit dans votre Drive</p><pre class="code" id="cipher">&quot;enc&quot;: {&quot;alg&quot;: &quot;AES-GCM-256&quot;, &quot;kdf&quot;: &quot;PBKDF2-SHA256&quot;},
+&quot;equipements/eqmxtzys…&quot;: {
+  &quot;_e&quot;: &quot;xNxrOFt5wKpTT5M7.g/dLpXhElNzZ/…&quot;
+},
+&quot;equipements/eqmxtzyt…&quot;: {
+  &quot;_e&quot;: &quot;bkixdIVYQRmnvleN.9cDHdSh2tN4qg…&quot;
+},</pre></div></div>
+</div></section>
+
+<style>
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start;margin-top:30px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--sh)}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.card li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.card li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.card .btn{margin-top:22px;width:100%}
+.inote{color:var(--muted);margin:16px 0 0;font-size:15px}
+.inst .shot{max-width:420px;justify-self:center}
+@media(max-width:860px){.inst{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="installer"><div class="wrap">
+  <p class="k" data-t="i_k">Installer</p><h2 data-t="i_t">Installez Gardo en une minute</h2>
+  <p style="color:var(--muted);font-size:18px;max-width:60ch;margin:14px 0 0" data-t="i_lead">Aucune boutique d&#x27;applications : Gardo s&#x27;installe depuis votre navigateur et s&#x27;ouvre ensuite comme une vraie application, même sans Internet.</p>
+  <div class="inst"><div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="a" aria-selected="true" data-t="tab_a">Android</button><button type="button" role="tab" data-tab="i" aria-selected="false" data-t="tab_i">iPhone et iPad</button><button type="button" role="tab" data-tab="c" aria-selected="false" data-t="tab_c">Ordinateur</button></div>
+    <div class="card"><ol data-pane="a"><li data-t="a1">Touchez « Ouvrir Gardo » ci-dessous, dans Chrome.</li><li data-t="a2">Touchez « Installer l’application » dans la bannière du bas (ou menu ⋮ → Installer l’application).</li><li data-t="a3">L&#x27;icône Gardo apparaît sur votre écran d&#x27;accueil.</li></ol><ol data-pane="i" hidden><li data-t="i1">Touchez « Ouvrir Gardo » ci-dessous, dans Safari.</li><li data-t="i2">Touchez le bouton Partager (le carré avec une flèche).</li><li data-t="i3">Choisissez « Sur l’écran d’accueil », puis « Ajouter ».</li></ol><ol data-pane="c" hidden><li data-t="c1">Cliquez sur « Ouvrir Gardo » ci-dessous, dans Chrome ou Edge.</li><li data-t="c2">Cliquez sur l&#x27;icône d&#x27;installation dans la barre d&#x27;adresse, ou dans Gardo : ⚙ → « Créer un raccourci sur le bureau ».</li><li data-t="c3">Gardo s’ouvre dans sa propre fenêtre, comme un logiciel.</li></ol>
+      <a class="btn p openapp" href="app/" data-t="open">Ouvrir Gardo</a>
+      <p class="inote" data-t="i_note">À la première ouverture, une courte présentation vous guide. Choisissez ensuite Google Drive pour vos appareils, ou « Seulement sur cet appareil ».</p></div>
+  </div>
+  <div class="shot"><img data-img="encrypt" src="img/fr/encrypt.webp" alt="" width="815" height="1140"></div></div>
+</div></section>
+
+<style>
+#questions details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 20px;margin-top:12px}
+#questions summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;list-style-position:outside}
+#questions details p{margin:0 0 18px;color:var(--muted)}
+.qa{max-width:820px;margin-top:26px}
+</style>
+<section class="sec" id="questions" style="padding-top:20px"><div class="wrap">
+  <h2 data-t="q_t">Questions fréquentes</h2><div class="qa"><details><summary data-t="q1">Mes données sont-elles en sécurité ?</summary><p data-t="a_1">Oui. Gardo n&#x27;a aucun serveur : rien n&#x27;est gardé ailleurs que dans votre Google Drive ou sur votre appareil. Vous pouvez en plus chiffrer tout avec votre propre mot de passe.</p></details><details><summary data-t="q2">Ai-je besoin d’un compte Google ?</summary><p data-t="a_2">Non. Le mode « Seulement sur cet appareil » fonctionne sans compte, photos comprises. Google Drive sert à retrouver votre inventaire sur plusieurs appareils.</p></details><details><summary data-t="q3">Est-ce que ça fonctionne sans Internet ?</summary><p data-t="a_3">Oui. Une fois installé, Gardo s&#x27;ouvre et enregistre sans Internet. Avec Google Drive, tout se synchronise au retour du réseau.</p></details><details><summary data-t="q4">Et si j’oublie mon mot de passe de chiffrement ?</summary><p data-t="a_4">Personne ne peut le récupérer, pas même le créateur de Gardo : c&#x27;est ce qui garantit que personne d&#x27;autre ne lit vos données. Le chiffrement est optionnel.</p></details><details><summary data-t="q5">Quels pays et quelles langues ?</summary><p data-t="a_5">Gardo est en français, en anglais et en espagnol, et s&#x27;adapte à tous les pays : monnaie, format des adresses et des dates.</p></details><details><summary data-t="q6">Que reçoit mon assureur ?</summary><p data-t="a_6">Un fichier Excel avec, pour chaque objet choisi : la photo, la facture, l&#x27;emplacement, le prix, l&#x27;année, le numéro de série, la garantie et le total.</p></details></div>
+</div></section>
+
+<style>
+.end{text-align:center;padding-block:64px}
+.end img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.end h2{font-size:clamp(30px,4vw,46px);margin:18px auto 8px;max-width:none}
+.end p{color:#c9d8ea;margin:0 0 26px;font-size:19px}
+.end .ctas{justify-content:center}
+footer{background:#081427;color:#9fb1c6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:22px}
+footer a{color:#c9d8ea}
+footer span{margin-inline-start:auto}
+</style>
+<section class="dark end"><div class="wrap">
+  <img src="img/icon-512.png" alt="Gardo"><h2 data-t="end_t">Gardez tout. Retrouvez tout.</h2><p data-t="end">Commencez votre inventaire aujourd’hui.</p>
+  <div class="ctas"><a class="btn p" href="#installer" data-t="cta">Installer Gardo</a><a class="btn s openapp" href="app/" data-t="open">Ouvrir Gardo</a></div>
+</div></section>
+<footer><div class="wrap"><a href="app/confidentialite.html" id="privlink" data-t="priv">Politique de confidentialité</a><a href="app/guide.html" id="guidelink" data-t="guide">Guide d’installation</a><span>© Gardo</span></div></footer>
+
+<script>
+{
+const T = {"fr": {"nav_f": "Fonctions", "nav_s": "Sécurité", "nav_i": "Installer", "nav_q": "Questions", "cta": "Installer Gardo", "open": "Ouvrir Gardo", "h1": "Tout ce que vous possédez, protégé et retrouvé en un instant.", "lead": "Gardo garde la photo, la facture, l'emplacement et la garantie de chacun de vos équipements. En cas de vol, d'incendie ou de dégât d'eau, le fichier pour votre assureur est prêt en un toucher.", "t1": "Aucun serveur : vos données restent chez vous", "t2": "Chiffrement avec votre mot de passe", "t3": "Fonctionne même sans Internet", "sound": "Activer le son", "b1n": "0", "b1": "serveur qui garde vos données", "b2n": "AES-256", "b2": "chiffrement optionnel, sur l’appareil", "b3n": "3", "b3": "langues : français, anglais, espagnol", "b4n": "1", "b4": "toucher pour le fichier d’assurance", "f_h": "Tout votre inventaire, enfin au même endroit", "f1t": "Photo et facture", "f1": "Photographiez l'objet, sa facture et l'étiquette du numéro de série. Le code-barres se lit tout seul.", "f2t": "Où est chaque chose", "f2": "Maison, garage, chalet, pièce, étagère : chaque fiche indique son emplacement, facile à mettre à jour.", "f3t": "Garantie et fournisseur", "f3": "La date de fin de garantie et qui appeler : entreprise, personne-ressource, adresse et numéro de contrat.", "f4t": "Prêt pour l’assurance", "f4": "Un fichier Excel avec les photos, les factures, les prix et le total, à envoyer à votre assureur.", "f5t": "Sur tous vos appareils", "f5": "Photo prise au téléphone, détails complétés à l'ordinateur : tout se synchronise par votre Google Drive.", "f6t": "Chiffré avec votre mot de passe", "f6": "Activez le chiffrement : vos fiches et vos photos deviennent illisibles, même pour Google.", "s1k": "Retrouvez", "s1t": "Sachez où sont vos équipements", "s1": "Classés par catégorie et par emplacement, avec des sous-niveaux. Une recherche, et vous savez où se trouve la perceuse.", "s2k": "Garantie", "s2t": "Encore couvert ? Qui appeler ?", "s2": "La fiche montre la date de fin de garantie en vert, avec le fournisseur juste dessous. Le jour où l'appareil brise, tout est là.", "s3k": "En cas de sinistre", "s3t": "Un toucher : le fichier pour l’assureur", "s3": "Gardo crée le fichier Excel de votre inventaire, avec la photo de chaque objet et de sa facture, et le total. Vous choisissez ce qui y entre.", "sec_k": "Sécurité", "sec_t": "Vos données vous appartiennent", "sec_1": "Gardo n'a aucun serveur. Votre inventaire reste dans votre propre Google Drive, ou seulement sur votre appareil.", "sec_2": "Avec le chiffrement, chaque fiche et chaque photo est chiffrée sur l'appareil, en AES-256, avant d'être envoyée. Votre mot de passe ne quitte jamais votre appareil.", "sec_3": "L'application ne voit que les fichiers qu'elle a créés (permission « drive.file » de Google).", "sec_4": "Important : un mot de passe oublié ne peut pas être récupéré, par personne.", "sec_you": "Ce que vous voyez", "sec_g": "Ce que Google voit dans votre Drive", "i_k": "Installer", "i_t": "Installez Gardo en une minute", "i_lead": "Aucune boutique d'applications : Gardo s'installe depuis votre navigateur et s'ouvre ensuite comme une vraie application, même sans Internet.", "tab_a": "Android", "tab_i": "iPhone et iPad", "tab_c": "Ordinateur", "a1": "Touchez « Ouvrir Gardo » ci-dessous, dans Chrome.", "a2": "Touchez « Installer l’application » dans la bannière du bas (ou menu ⋮ → Installer l’application).", "a3": "L'icône Gardo apparaît sur votre écran d'accueil.", "i1": "Touchez « Ouvrir Gardo » ci-dessous, dans Safari.", "i2": "Touchez le bouton Partager (le carré avec une flèche).", "i3": "Choisissez « Sur l’écran d’accueil », puis « Ajouter ».", "c1": "Cliquez sur « Ouvrir Gardo » ci-dessous, dans Chrome ou Edge.", "c2": "Cliquez sur l'icône d'installation dans la barre d'adresse, ou dans Gardo : ⚙ → « Créer un raccourci sur le bureau ».", "c3": "Gardo s’ouvre dans sa propre fenêtre, comme un logiciel.", "i_note": "À la première ouverture, une courte présentation vous guide. Choisissez ensuite Google Drive pour vos appareils, ou « Seulement sur cet appareil ».", "q_t": "Questions fréquentes", "q1": "Mes données sont-elles en sécurité ?", "a_1": "Oui. Gardo n'a aucun serveur : rien n'est gardé ailleurs que dans votre Google Drive ou sur votre appareil. Vous pouvez en plus chiffrer tout avec votre propre mot de passe.", "q2": "Ai-je besoin d’un compte Google ?", "a_2": "Non. Le mode « Seulement sur cet appareil » fonctionne sans compte, photos comprises. Google Drive sert à retrouver votre inventaire sur plusieurs appareils.", "q3": "Est-ce que ça fonctionne sans Internet ?", "a_3": "Oui. Une fois installé, Gardo s'ouvre et enregistre sans Internet. Avec Google Drive, tout se synchronise au retour du réseau.", "q4": "Et si j’oublie mon mot de passe de chiffrement ?", "a_4": "Personne ne peut le récupérer, pas même le créateur de Gardo : c'est ce qui garantit que personne d'autre ne lit vos données. Le chiffrement est optionnel.", "q5": "Quels pays et quelles langues ?", "a_5": "Gardo est en français, en anglais et en espagnol, et s'adapte à tous les pays : monnaie, format des adresses et des dates.", "q6": "Que reçoit mon assureur ?", "a_6": "Un fichier Excel avec, pour chaque objet choisi : la photo, la facture, l'emplacement, le prix, l'année, le numéro de série, la garantie et le total.", "end_t": "Gardez tout. Retrouvez tout.", "end": "Commencez votre inventaire aujourd’hui.", "priv": "Politique de confidentialité", "guide": "Guide d’installation", "sample": "Captures réelles de Gardo, avec des exemples."}, "en": {"nav_f": "Features", "nav_s": "Security", "nav_i": "Install", "nav_q": "Questions", "cta": "Install Gardo", "open": "Open Gardo", "h1": "Everything you own, protected and found in an instant.", "lead": "Gardo keeps the photo, receipt, location and warranty of every item you own. After a theft, fire or water damage, the file for your insurer is ready in one tap.", "t1": "No server: your data stays with you", "t2": "Encryption with your own password", "t3": "Works even offline", "sound": "Turn sound on", "b1n": "0", "b1": "servers holding your data", "b2n": "AES-256", "b2": "optional encryption, on the device", "b3n": "3", "b3": "languages: French, English, Spanish", "b4n": "1", "b4": "tap for the insurance file", "f_h": "Your whole inventory, finally in one place", "f1t": "Photo and receipt", "f1": "Photograph the item, its receipt and the serial-number label. The barcode is read for you.", "f2t": "Where everything is", "f2": "House, garage, cottage, room, shelf: each item shows its location, easy to update.", "f3t": "Warranty and provider", "f3": "The warranty end date and who to call: company, contact person, address and contract number.", "f4t": "Ready for insurance", "f4": "An Excel file with photos, receipts, prices and the total, to send to your insurer.", "f5t": "On all your devices", "f5": "Photo taken on the phone, details finished on the computer: everything syncs through your Google Drive.", "f6t": "Encrypted with your password", "f6": "Turn on encryption: your items and photos become unreadable, even for Google.", "s1k": "Find", "s1t": "Know where your things are", "s1": "Sorted by category and location, with sub-levels. One search, and you know where the drill is.", "s2k": "Warranty", "s2t": "Still covered? Who to call?", "s2": "The item shows the warranty end date in green, with the provider right below. The day it breaks, everything is there.", "s3k": "If disaster strikes", "s3t": "One tap: the file for your insurer", "s3": "Gardo builds the Excel file of your inventory, with a photo of each item and its receipt, and the total. You choose what goes in.", "sec_k": "Security", "sec_t": "Your data belongs to you", "sec_1": "Gardo has no server. Your inventory stays in your own Google Drive, or only on your device.", "sec_2": "With encryption on, every item and photo is encrypted on the device, with AES-256, before it is sent. Your password never leaves your device.", "sec_3": "The app only sees the files it created (Google’s “drive.file” permission).", "sec_4": "Important: a forgotten password can’t be recovered, by anyone.", "sec_you": "What you see", "sec_g": "What Google sees in your Drive", "i_k": "Install", "i_t": "Install Gardo in a minute", "i_lead": "No app store: Gardo installs from your browser and then opens like a real app, even offline.", "tab_a": "Android", "tab_i": "iPhone and iPad", "tab_c": "Computer", "a1": "Tap “Open Gardo” below, in Chrome.", "a2": "Tap “Install app” in the bottom banner (or menu ⋮ → Install app).", "a3": "The Gardo icon appears on your home screen.", "i1": "Tap “Open Gardo” below, in Safari.", "i2": "Tap the Share button (the square with an arrow).", "i3": "Choose “Add to Home Screen”, then “Add”.", "c1": "Click “Open Gardo” below, in Chrome or Edge.", "c2": "Click the install icon in the address bar, or in Gardo: ⚙ → “Create a desktop shortcut”.", "c3": "Gardo opens in its own window, like a program.", "i_note": "The first time, a short tour guides you. Then choose Google Drive for all your devices, or “Only on this device”.", "q_t": "Frequently asked questions", "q1": "Is my data safe?", "a_1": "Yes. Gardo has no server: nothing is kept anywhere but your Google Drive or your device. You can also encrypt everything with your own password.", "q2": "Do I need a Google account?", "a_2": "No. “Only on this device” mode works without an account, photos included. Google Drive lets you find your inventory on several devices.", "q3": "Does it work offline?", "a_3": "Yes. Once installed, Gardo opens and saves without internet. With Google Drive, everything syncs when you’re back online.", "q4": "What if I forget my encryption password?", "a_4": "No one can recover it, not even Gardo’s maker: that is what guarantees no one else reads your data. Encryption is optional.", "q5": "Which countries and languages?", "a_5": "Gardo is in French, English and Spanish, and adapts to every country: currency, address and date formats.", "q6": "What does my insurer get?", "a_6": "An Excel file with, for each chosen item: the photo, receipt, location, price, year, serial number, warranty and the total.", "end_t": "Keep it safe. Find it fast.", "end": "Start your inventory today.", "priv": "Privacy policy", "guide": "Installation guide", "sample": "Real Gardo screenshots, with sample items."}, "es": {"nav_f": "Funciones", "nav_s": "Seguridad", "nav_i": "Instalar", "nav_q": "Preguntas", "cta": "Instalar Gardo", "open": "Abrir Gardo", "h1": "Todo lo que tiene, protegido y encontrado en un instante.", "lead": "Gardo guarda la foto, la factura, la ubicación y la garantía de cada uno de sus equipos. En caso de robo, incendio o daños por agua, el archivo para su aseguradora está listo con un toque.", "t1": "Sin servidor: sus datos se quedan con usted", "t2": "Cifrado con su propia contraseña", "t3": "Funciona incluso sin Internet", "sound": "Activar el sonido", "b1n": "0", "b1": "servidores que guarden sus datos", "b2n": "AES-256", "b2": "cifrado opcional, en el dispositivo", "b3n": "3", "b3": "idiomas: francés, inglés, español", "b4n": "1", "b4": "toque para el archivo del seguro", "f_h": "Todo su inventario, por fin en un solo lugar", "f1t": "Foto y factura", "f1": "Fotografíe el objeto, su factura y la etiqueta del número de serie. El código de barras se lee solo.", "f2t": "Dónde está cada cosa", "f2": "Casa, garaje, cabaña, habitación, estante: cada ficha indica su ubicación, fácil de actualizar.", "f3t": "Garantía y proveedor", "f3": "La fecha de fin de la garantía y a quién llamar: empresa, persona de contacto, dirección y número de contrato.", "f4t": "Listo para el seguro", "f4": "Un archivo Excel con las fotos, las facturas, los precios y el total, para enviar a su aseguradora.", "f5t": "En todos sus dispositivos", "f5": "La foto con el teléfono, los detalles en la computadora: todo se sincroniza por su Google Drive.", "f6t": "Cifrado con su contraseña", "f6": "Active el cifrado: sus fichas y fotos se vuelven ilegibles, incluso para Google.", "s1k": "Encuentre", "s1t": "Sepa dónde están sus equipos", "s1": "Ordenados por categoría y ubicación, con subniveles. Una búsqueda y sabe dónde está el taladro.", "s2k": "Garantía", "s2t": "¿Sigue cubierto? ¿A quién llamar?", "s2": "La ficha muestra la fecha de fin de la garantía en verde, con el proveedor justo debajo. El día que se avería, todo está ahí.", "s3k": "En caso de siniestro", "s3t": "Un toque: el archivo para la aseguradora", "s3": "Gardo crea el archivo Excel de su inventario, con la foto de cada objeto y de su factura, y el total. Usted elige qué entra.", "sec_k": "Seguridad", "sec_t": "Sus datos le pertenecen", "sec_1": "Gardo no tiene ningún servidor. Su inventario se queda en su propio Google Drive, o solo en su dispositivo.", "sec_2": "Con el cifrado, cada ficha y cada foto se cifra en el dispositivo, con AES-256, antes de enviarse. Su contraseña nunca sale de su dispositivo.", "sec_3": "La aplicación solo ve los archivos que creó (permiso «drive.file» de Google).", "sec_4": "Importante: una contraseña olvidada no se puede recuperar, por nadie.", "sec_you": "Lo que usted ve", "sec_g": "Lo que Google ve en su Drive", "i_k": "Instalar", "i_t": "Instale Gardo en un minuto", "i_lead": "Sin tienda de aplicaciones: Gardo se instala desde su navegador y luego se abre como una aplicación de verdad, incluso sin Internet.", "tab_a": "Android", "tab_i": "iPhone y iPad", "tab_c": "Computadora", "a1": "Toque «Abrir Gardo» aquí abajo, en Chrome.", "a2": "Toque «Instalar la aplicación» en el aviso de abajo (o menú ⋮ → Instalar la aplicación).", "a3": "El icono de Gardo aparece en su pantalla de inicio.", "i1": "Toque «Abrir Gardo» aquí abajo, en Safari.", "i2": "Toque el botón Compartir (el cuadrado con una flecha).", "i3": "Elija «Agregar a inicio» y luego «Agregar».", "c1": "Haga clic en «Abrir Gardo» aquí abajo, en Chrome o Edge.", "c2": "Haga clic en el icono de instalación de la barra de direcciones, o en Gardo: ⚙ → «Crear un acceso directo en el escritorio».", "c3": "Gardo se abre en su propia ventana, como un programa.", "i_note": "La primera vez, una breve presentación le guía. Luego elija Google Drive para sus dispositivos, o «Solo en este dispositivo».", "q_t": "Preguntas frecuentes", "q1": "¿Mis datos están seguros?", "a_1": "Sí. Gardo no tiene ningún servidor: nada se guarda en otro lugar que no sea su Google Drive o su dispositivo. Además, puede cifrarlo todo con su propia contraseña.", "q2": "¿Necesito una cuenta de Google?", "a_2": "No. El modo «Solo en este dispositivo» funciona sin cuenta, fotos incluidas. Google Drive sirve para encontrar su inventario en varios dispositivos.", "q3": "¿Funciona sin Internet?", "a_3": "Sí. Una vez instalada, Gardo se abre y guarda sin Internet. Con Google Drive, todo se sincroniza al volver la conexión.", "q4": "¿Y si olvido mi contraseña de cifrado?", "a_4": "Nadie puede recuperarla, ni siquiera el creador de Gardo: eso garantiza que nadie más lea sus datos. El cifrado es opcional.", "q5": "¿Qué países e idiomas?", "a_5": "Gardo está en francés, inglés y español, y se adapta a todos los países: moneda, formato de direcciones y fechas.", "q6": "¿Qué recibe mi aseguradora?", "a_6": "Un archivo Excel con, para cada objeto elegido: la foto, la factura, la ubicación, el precio, el año, el número de serie, la garantía y el total.", "end_t": "Guárdalo todo. Encuéntralo todo.", "end": "Empiece su inventario hoy.", "priv": "Política de privacidad", "guide": "Guía de instalación", "sample": "Capturas reales de Gardo, con ejemplos."}};
+const C = {"fr": ["\"enc\": {\"alg\": \"AES-GCM-256\", \"kdf\": \"PBKDF2-SHA256\"},", "\"equipements/eqmxtzys…\": {", "  \"_e\": \"xNxrOFt5wKpTT5M7.g/dLpXhElNzZ/…\"", "},", "\"equipements/eqmxtzyt…\": {", "  \"_e\": \"bkixdIVYQRmnvleN.9cDHdSh2tN4qg…\"", "},"], "en": ["\"enc\": {\"alg\": \"AES-GCM-256\", \"kdf\": \"PBKDF2-SHA256\"},", "\"equipements/eqmxtzzk…\": {", "  \"_e\": \"UHTLlc7U3JzFxqks.uC71fAk5c5F/U…\"", "},", "\"equipements/eqmxtzzk…\": {", "  \"_e\": \"OowpZiEb5gN5vTXl.4rR1bb8lWpzJ0…\"", "},"], "es": ["\"enc\": {\"alg\": \"AES-GCM-256\", \"kdf\": \"PBKDF2-SHA256\"},", "\"equipements/eqmxu038…\": {", "  \"_e\": \"vQcImGULOs+xXE1N.tO1v7tUpn3UOZ…\"", "},", "\"equipements/eqmxu038…\": {", "  \"_e\": \"sOnAXAJ+C3R/pUvQ.4CqiycXpjvsja…\"", "},"]};
+const XL = {fr: 'inventaire-assurances.xlsx', en: 'insurance-inventory.xlsx', es: 'inventario-seguro.xlsx'};
+const pick = () => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && T[q]) return q;
+  try { const s = localStorage.getItem('gardo-site-lang'); if (s && T[s]) return s; } catch (e) {}
+  const n = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+  return T[n] ? n : 'fr';
+};
+const vid = document.getElementById('vid');
+function setLang(L){
+  document.documentElement.lang = L;
+  for (const e of document.querySelectorAll('[data-t]')) { const v = T[L][e.dataset.t]; if (v != null) e.textContent = v; }
+  for (const e of document.querySelectorAll('[data-img]')) e.src = 'img/' + L + '/' + e.dataset.img + '.webp';
+  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', b.dataset.l === L);
+  for (const a of document.querySelectorAll('.openapp')) a.href = 'app/?lang=' + L;
+  document.getElementById('privlink').href = 'app/confidentialite.html#' + L;
+  document.getElementById('guidelink').href = 'app/guide.html?lang=' + L;
+  document.getElementById('cipher').textContent = C[L].join('\n');
+  document.getElementById('xlname').textContent = XL[L];
+  const src = 'app/videos/gardo-' + L + '.mp4';
+  if (!vid.src.endsWith(src)) { vid.poster = 'img/' + L + '/phone.webp'; vid.src = src; vid.play().catch(() => {}); }
+  try { localStorage.setItem('gardo-site-lang', L); } catch (e) {}
+}
+for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.l));
+document.getElementById('snd').addEventListener('click', () => {
+  vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); }
+  document.getElementById('snd').style.opacity = vid.muted ? 1 : .55;
+});
+for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => {
+  for (const x of document.querySelectorAll('.tabs button')) x.setAttribute('aria-selected', x === b);
+  for (const p of document.querySelectorAll('[data-pane]')) p.hidden = p.dataset.pane !== b.dataset.tab;
+});
+// open the tab that matches this device
+const ua = navigator.userAgent;
+const dev = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'i' : /Android/.test(ua) ? 'a' : 'c';
+document.querySelector(`.tabs button[data-tab="${dev}"]`).click();
+setLang(pick());
+}
+</script>
+</body>
+</html>
