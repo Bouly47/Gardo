@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merci · Gardo</title>
+<meta name="claude:search" content="Gardo's thank-you page after purchase, explaining how to activate the licence key in the app, in French, English and Spanish.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="img/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f3f6fa;--panel:#fff;--ink:#0f1f33;--muted:#55657a;--line:#e1e7ef;--blue:#1f5ad6;--ok:#16794a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--ok:#7fe0a8}}
+:root[data-theme=dark]{--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--ok:#7fe0a8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(160deg,#0b1f3a,#123462);color:#fff}
+header .w{display:flex;align-items:center;gap:12px;min-height:64px}
+.w{max-width:820px;margin:0 auto;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}.logo img{width:34px;height:34px;border-radius:10px}
+.lang{margin-inline-start:auto;display:flex;border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:#c9d8ea;font:600 14px Inter,system-ui,sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1f3a}
+main{padding-block:40px 60px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:21px;margin:28px 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+ol li{counter-increment:s;position:relative;padding-inline-start:48px;min-height:34px;padding-top:4px}
+ol li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;background:linear-gradient(180deg,#2a66e3,#1d52c7);color:#fff;margin-top:22px}
+.ok{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;margin-bottom:16px}.ok svg{width:34px;height:34px}
+p{margin:0 0 10px}.muted{color:var(--muted)}
+.card>h2:first-child{margin-top:0}
+.fill{background:#fff3c4;color:#5c4300;padding:0 4px;border-radius:4px}
+a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="index.html"><img src="img/icon.png" alt="">Gardo</a><div class="lang"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div></div></header>
+<main class="w"><div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div>
+<h1 data-t="h">Merci pour votre achat !</h1><p class="muted" data-t="lead">Votre paiement est confirmé. Il reste une petite étape pour activer Gardo.</p>
+<div class="card"><h2 style="margin-top:0" data-t="s_t">Activer Gardo</h2><ol><li data-t="s1">Ouvrez le courriel de <b>Lemon Squeezy</b> : il contient votre reçu et votre <b>clé de licence</b>.</li><li data-t="s2">Copiez la clé de licence.</li><li data-t="s3">Ouvrez Gardo, touchez l’engrenage <b>⚙</b>, puis <b>Gérer la licence</b>, ou le bouton <b>« J’ai une clé »</b> dans la bannière.</li><li data-t="s4">Collez la clé et touchez <b>Activer</b>. C’est fait : Gardo est activé sur votre compte, sur tous vos appareils.</li></ol>
+<a class="btn openapp" href="app/" data-t="open">Ouvrir Gardo</a></div>
+<p class="muted" style="margin-top:18px" data-t="nf">Courriel introuvable ? Regardez dans les indésirables, ou retrouvez votre clé dans <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">Mes commandes Lemon Squeezy</a>.</p></main>
+<footer class="w"><a href="index.html" data-t="home">Retour au site</a></footer>
+<script>
+{
+const T = {"fr": {"h": "Merci pour votre achat !", "lead": "Votre paiement est confirmé. Il reste une petite étape pour activer Gardo.", "s_t": "Activer Gardo", "s1": "Ouvrez le courriel de <b>Lemon Squeezy</b> : il contient votre reçu et votre <b>clé de licence</b>.", "s2": "Copiez la clé de licence.", "s3": "Ouvrez Gardo, touchez l’engrenage <b>⚙</b>, puis <b>Gérer la licence</b>, ou le bouton <b>« J’ai une clé »</b> dans la bannière.", "s4": "Collez la clé et touchez <b>Activer</b>. C’est fait : Gardo est activé sur votre compte, sur tous vos appareils.", "open": "Ouvrir Gardo", "nf": "Courriel introuvable ? Regardez dans les indésirables, ou retrouvez votre clé dans <a href=\"https://app.lemonsqueezy.com/my-orders\" target=\"_blank\" rel=\"noopener\">Mes commandes Lemon Squeezy</a>.", "home": "Retour au site"}, "en": {"h": "Thank you for your purchase!", "lead": "Your payment is confirmed. One small step remains to activate Gardo.", "s_t": "Activate Gardo", "s1": "Open the email from <b>Lemon Squeezy</b>: it has your receipt and your <b>licence key</b>.", "s2": "Copy the licence key.", "s3": "Open Gardo, tap the gear <b>⚙</b>, then <b>Manage licence</b>, or the <b>“I have a key”</b> button in the banner.", "s4": "Paste the key and tap <b>Activate</b>. Done: Gardo is activated on your account, on all your devices.", "open": "Open Gardo", "nf": "Can’t find the email? Check your spam folder, or find your key in <a href=\"https://app.lemonsqueezy.com/my-orders\" target=\"_blank\" rel=\"noopener\">My Lemon Squeezy orders</a>.", "home": "Back to the site"}, "es": {"h": "¡Gracias por su compra!", "lead": "Su pago está confirmado. Queda un pequeño paso para activar Gardo.", "s_t": "Activar Gardo", "s1": "Abra el correo de <b>Lemon Squeezy</b>: contiene su recibo y su <b>clave de licencia</b>.", "s2": "Copie la clave de licencia.", "s3": "Abra Gardo, toque el engranaje <b>⚙</b> y luego <b>Gestionar la licencia</b>, o el botón <b>«Tengo una clave»</b> del aviso.", "s4": "Pegue la clave y toque <b>Activar</b>. Listo: Gardo está activado en su cuenta, en todos sus dispositivos.", "open": "Abrir Gardo", "nf": "¿No encuentra el correo? Mire en el correo no deseado, o encuentre su clave en <a href=\"https://app.lemonsqueezy.com/my-orders\" target=\"_blank\" rel=\"noopener\">Mis pedidos de Lemon Squeezy</a>.", "home": "Volver al sitio"}};
+const pick = () => { const q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) return q; try { const s = localStorage.getItem('gardo-site-lang'); if (s && T[s]) return s; } catch (e) {} const n = (navigator.language || 'fr').slice(0, 2); return T[n] ? n : 'fr'; };
+function setLang(L){
+  document.documentElement.lang = L;
+  for (const e of document.querySelectorAll('[data-t]')) { const v = T[L][e.dataset.t]; if (v != null) e.innerHTML = v; }
+  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', b.dataset.l === L);
+  for (const a of document.querySelectorAll('.openapp')) a.href = 'app/?lang=' + L;
+  try { localStorage.setItem('gardo-site-lang', L); } catch (e) {}
+}
+for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.l));
+setLang(pick());
+}
+</script>
+</body>
+</html>
