@@ -3,303 +3,363 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gardo</title>
-<meta name="claude:search" content="Gardo's distribution website: a presentation page for an equipment inventory app, with a phone video, features, security explanation and install steps for Android, iPhone and computers, in French, English and Spanish. Navy and white product landing page.">
-<meta name="description" content="Gardo : l'inventaire de vos équipements avec photos, factures, emplacements et garanties, prêt pour l'assurance. Aucun serveur, chiffrement optionnel.">
+<title>Gardo et Sloop</title>
+<meta name="claude:search" content="Software storefront that joins the demo and the sale: visitors try two products in the page, then buy or download right under the demo. Gardo is a home inventory app, shown as a room where you tap objects. Sloop sends files to GitHub, shown with a sailing boat. Navy, French, English and Spanish.">
+<meta name="description" content="Essayez Gardo et Sloop directement dans la page, puis achetez-les ou téléchargez-les au même endroit.">
 <meta name="theme-color" content="#0b1f3a">
 <link rel="icon" href="img/icon.png">
 <script src="app/config.js"></script>
-<link rel="apple-touch-icon" href="img/icon-512.png">
+<script src="boutique.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#0b1f3a;--navy2:#123462;--blue:#1f5ad6;--sky:#9cc9ff;--green:#16794a;--mint:#7fe0a8;--bg:#f3f6fa;--panel:#fff;--ink:#0f1f33;--muted:#55657a;--line:#e1e7ef;--soft:#eaf1fd;--softink:#1d4fb8;--okb:#e9f8ef;--okk:#16794a;--num:#0b1f3a;--sh:0 1px 2px rgba(15,31,51,.05),0 10px 30px rgba(15,31,51,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--soft:#13305a;--softink:#a9c8ff;--okb:#0f3324;--okk:#7fe0a8;--num:#fff;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3)}}
-:root[data-theme=dark]{--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--soft:#13305a;--softink:#a9c8ff;--okb:#0f3324;--okk:#7fe0a8;--num:#fff;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
-.btn.p{background:linear-gradient(180deg,#2a66e3,#1d52c7);color:#fff;box-shadow:0 8px 24px rgba(31,90,214,.35)}
-.btn.p:hover{background:linear-gradient(180deg,#245bd0,#1846ae)}
-.btn.s{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
-.btn.s:hover{background:rgba(255,255,255,.16)}
-:focus-visible{outline:3px solid #7fb2ff;outline-offset:2px}
-.k{color:var(--blue);font-weight:700;font-size:15px;margin:0 0 10px}
+:root{color-scheme:light;--navy:#0b1f3a;--blue:#1f5ad6;--sun:#ffcb3d;--mint:#7fe0a8;--bg:#fff;--panel:#fff;--alt:#eef3fa;--ink:#0f1f33;--muted:#4d5d72;--line:#d9e1ec;--ok:#16794a;--warn:#8a5a00;--link:#1d4fb8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#081627;--panel:#0f2238;--alt:#0c1d31;--ink:#eef3f9;--muted:#a5b6ca;--line:#25405f;--ok:#7fe0a8;--warn:#ffcf70;--link:#a9c8ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#081627;--panel:#0f2238;--alt:#0c1d31;--ink:#eef3f9;--muted:#a5b6ca;--line:#25405f;--ok:#7fe0a8;--warn:#ffcf70;--link:#a9c8ff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+a{color:var(--link)}button{font:inherit}
+.w{max-width:1200px;margin:0 auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;text-align:center;line-height:1.2}
+.p{background:var(--blue);color:#fff}.p:hover{background:#184bb8}.s{background:none;color:inherit;border-color:currentColor}.s:hover{background:rgba(127,160,210,.18)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #7fb2ff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}
-.logo img{width:34px;height:34px;border-radius:10px}
-.top nav{display:flex;gap:4px;margin-inline-start:auto}
-.top nav a{text-decoration:none;color:#c9d8ea;font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px}
-.top nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
-.lang button{background:none;border:0;color:#c9d8ea;font:600 14px Inter,system-ui,sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #203a5e}
+header .w{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{color:#fff;text-decoration:none;font-weight:800;font-size:19px}
+header nav{display:flex;gap:4px;margin-inline-start:auto}
+header nav a{display:flex;align-items:center;gap:8px;color:#d3dfee;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;padding:0 12px;border-radius:9px}
+header nav a:hover{background:#1a365c;color:#fff}header nav img{width:24px;height:24px;border-radius:6px}
+.lang{display:flex;border:1px solid #47638a;border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:#d3dfee;font-weight:600;font-size:14px;width:44px;min-height:44px;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
-.top .btn{min-height:42px;padding:0 16px;font-size:15px}
-@media(max-width:900px){.top nav{display:none}.lang{margin-inline-start:auto}}
-@media(max-width:520px){.top .btn{display:none}}
+@media(max-width:860px){header nav a.t{display:none}}
+@media(max-width:560px){header .w{gap:8px}header nav{gap:0}header nav a{padding:0 8px}header nav a span{display:none}.brand{font-size:16px}.lang button{width:38px}}
 </style>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#"><img src="img/icon.png" alt="">Gardo</a>
-  <nav><a href="#fonctions" data-t="nav_f">Fonctions</a><a href="#securite" data-t="nav_s">Sécurité</a><a href="#prix" data-t="nav_p">Prix</a><a href="#installer" data-t="nav_i">Installer</a><a href="#questions" data-t="nav_q">Questions</a></nav>
+<header><div class="w">
+  <a class="brand" href="#top" data-nom>Alain Boily</a>
+  <nav><a class="pg" href="gardo.html"><img src="img/icon.png" alt="Gardo"><span>Gardo</span></a><a class="ps" href="sloop.html"><img src="img/sloop/icone.png" alt="Sloop"><span>Sloop</span></a><a class="t" href="#achat" data-t="nav_a">Acheter</a><a class="t" href="#questions" data-t="nav_q">Questions</a></nav>
   <div class="lang" role="group" aria-label="Langue / Language / Idioma"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
-  <a class="btn p" href="#installer" data-t="cta">Installer Gardo</a>
 </div></header>
 
 <style>
-.hero{background:radial-gradient(900px 500px at 85% 10%,#1d4a8a 0%,rgba(29,74,138,0) 60%),linear-gradient(160deg,var(--navy) 0%,#0e2a4f 100%);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:56px 64px}
-.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
-.hero .lead{font-size:19px;color:#c9d8ea;max-width:56ch;margin:20px 0 28px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.trust{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
-.trust li{display:flex;gap:10px;align-items:center;font-weight:600;color:#e3edf8}
-.trust svg{width:22px;height:22px;flex:none;color:#fff;background:var(--green);border-radius:50%;padding:4px}
-.phone{justify-self:center;position:relative;width:min(330px,80vw);aspect-ratio:9/17;border-radius:44px;background:#05101f;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 2px #23426b inset}
-.phone video,.phone img{width:100%;height:100%;object-fit:contain;border-radius:34px;display:block;background:#0b1f3a}
-.phone::before{content:"";position:absolute;top:18px;left:50%;translate:-50% 0;width:90px;height:22px;border-radius:12px;background:#05101f;z-index:2}
-.snd{position:absolute;right:-8px;bottom:26px;z-index:3;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(11,31,58,.85);color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
-.snd svg{width:18px;height:18px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px 48px}.phone{width:min(300px,78vw)}}
+.hero{background:linear-gradient(180deg,var(--navy) 0,#123462 78%,var(--bg) 78%);color:#fff;padding-block:36px 40px}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:26px}
+.head h1{font-size:clamp(34px,4.6vw,54px);font-weight:800}
+.head p{font-size:18px;color:#d3dfee;max-width:52ch}
+.stage{border-radius:20px;overflow:hidden;background:var(--panel);color:var(--ink);box-shadow:0 24px 60px rgba(8,22,42,.35)}
+.play{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.scene{position:relative;background:#17376b;display:flex}
+.scene>svg{display:block;width:100%;height:auto;align-self:center}
+.obj{cursor:pointer;outline:none}.obj .mk circle{fill:#fff;stroke:#1f5ad6;stroke-width:3}.obj .mk path{stroke:#1f5ad6;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.obj .c{display:none}.obj.on .c{display:inline}.obj.on .a{display:none}.obj.on .mk circle{fill:#1f5ad6;stroke:#fff}.obj.on .mk path{stroke:#fff}
+.obj:hover .mk circle,.obj:focus-visible .mk circle{stroke:var(--sun);stroke-width:6}
+.hint{position:absolute;left:16px;top:14px;background:rgba(11,31,58,.88);color:#fff;font-weight:600;font-size:15px;border-radius:10px;padding:8px 14px;max-width:calc(100% - 32px)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.go{animation:fl .35s ease-out}@keyframes fl{from{opacity:.75}to{opacity:0}}
+.inv{padding:20px;display:flex;flex-direction:column;gap:12px}
+.inv h2{font-size:21px}
+.tot{display:flex;justify-content:space-between;align-items:end;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tot b{display:block;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.tot span{font-size:14px;color:var(--muted)}
+.inv ul{list-style:none;margin:0;padding:0;flex:1 1 200px;min-height:200px;max-height:300px;overflow:auto}
+.inv li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.th{width:46px;height:46px;border-radius:9px;background:#17376b;padding:4px;display:block}
+.inv li b{display:block;font-size:15px;line-height:1.3}.inv li small{font-size:13px;color:var(--muted);line-height:1.35;display:block}
+.inv li>span{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.inv li.none{display:block;color:var(--muted);border:0;font-size:16px}
+.xls{position:absolute;inset:0;background:#fff;color:#16202c;display:flex;flex-direction:column;overflow:auto}
+.xls>div{background:#107c41;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 14px;font-weight:600;font-size:15px;position:sticky;top:0}
+.xls>div button{background:#fff;color:#0b5c30;border:0;border-radius:8px;min-height:44px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}
+.xls table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.3}
+.xls th,.xls td{border:1px solid #d4d9df;padding:6px 10px;text-align:start}.xls th{background:#eef2f0}
+.xls .n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}.xls .th{width:38px;height:38px}
+.xls tfoot td{font-weight:800;background:#e3f3ea}
+.buy{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--navy);color:#fff;padding:18px 20px;border-top:3px solid var(--sun)}
+.buy>img{width:52px;height:52px;border-radius:12px}
+.buy b{font-size:21px;font-weight:800;line-height:1.25;display:block}.buy p{font-size:15px;color:#d3dfee;line-height:1.45}
+.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.buy .full{grid-column:1/-1;font-size:15px;color:#fff;background:#1a365c;border-radius:10px;padding:10px 14px}.buy a:not(.btn){color:#a9c8ff}
+.small{font-size:14px;color:var(--muted);margin-top:12px}
+@media(max-width:960px){.play{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.inv ul{min-height:0;flex-basis:auto}.buy{grid-template-columns:auto minmax(0,1fr)}.act{grid-column:1/-1;justify-content:stretch}.act .btn{flex:1 1 200px}}
+@media(max-width:600px){.hint{position:static;border-radius:0;max-width:none;font-size:15px}.scene{flex-direction:column}.xls .y{display:none}.xls th,.xls td{padding:5px 6px;font-size:13px}.hero{padding-top:26px}}
 </style>
-<section class="hero"><div class="wrap">
-  <div>
-    <h1 data-t="h1">Tout ce que vous possédez, protégé et retrouvé en un instant.</h1>
-    <p class="lead" data-t="lead">Gardo garde la photo, la facture, l&#x27;emplacement et la garantie de chacun de vos équipements. En cas de vol, d&#x27;incendie ou de dégât d&#x27;eau, le fichier pour votre assureur est prêt en un toucher.</p>
-    <div class="ctas"><a class="btn p" href="#installer" data-t="cta">Installer Gardo</a><a class="btn s openapp" href="app/" data-t="open">Ouvrir Gardo</a></div>
-    <ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t1">Aucun serveur : vos données restent chez vous</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t2">Chiffrement avec votre mot de passe</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t3">Fonctionne même sans Internet</span></li></ul>
+<main id="top">
+<section class="hero" id="gardo"><div class="w">
+  <div class="head"><h1 data-t="h1">Essayez le logiciel avant de l’acheter</h1><p data-t="lead">Aucune inscription. Chaque produit se manipule ici, dans la page, et s’obtient juste en dessous. On commence par Gardo, l’inventaire de vos biens.</p></div>
+  <div class="stage">
+    <div class="play">
+      <div class="scene">
+        <p class="hint" id="hint" data-t="g_hint">Touchez un objet pour le photographier</p>
+        <svg id="room" viewBox="0 0 800 480" role="group" aria-label="Salon"></svg>
+        <div class="flash" id="flash"></div>
+        <div class="xls" id="xls" hidden></div>
+      </div>
+      <div class="inv">
+        <h2 data-t="g_inv">Votre inventaire</h2>
+        <div class="tot"><div><b id="gt">0 $</b><span data-t="g_val">valeur documentée</span></div><div style="text-align:end"><b id="gn">0</b><span data-t="g_num">objets</span></div></div>
+        <ul id="gl" aria-live="polite"></ul>
+        <button type="button" class="btn p" id="gx" disabled data-t="g_file">Créer le fichier pour l’assureur</button>
+      </div>
+    </div>
+    <div class="buy"><img src="img/icon-512.png" alt="">
+      <div><b><span>Gardo</span>, <span id="gprix">19,99 $ CA</span></b><p id="gmsg"></p></div>
+      <div class="act"><button type="button" class="btn s" id="gbuy" data-t="g_buy">Acheter Gardo</button><a class="btn p openapp" href="app/" data-t="g_try">Commencer l’essai gratuit</a></div>
+      <p class="full" id="gsoon" role="status" hidden data-t="g_soon">Le paiement en ligne ouvre bientôt. D’ici là, Gardo s’utilise gratuitement avec « Commencer l’essai gratuit ».</p>
+    </div>
   </div>
-  <div class="phone"><video id="vid" muted autoplay loop playsinline preload="metadata" poster="img/fr/phone.webp" src="app/videos/gardo-fr.mp4"></video>
-    <button type="button" class="snd" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span data-t="sound">Activer le son</span></button></div>
+  <p class="small" data-t="g_note">Démonstration simplifiée, avec des objets et des prix d’exemple. Rien n’est enregistré.</p>
 </div></section>
 
 <style>
-.band{background:var(--panel);border-bottom:1px solid var(--line)}
-.band .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:22px}
-.band div{display:grid;gap:2px}
-.band b{font-size:30px;font-weight:800;color:var(--num);font-variant-numeric:tabular-nums}
-.band span{color:var(--muted);font-size:15px}
-@media(max-width:760px){.band .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 52px;align-items:center;padding-block:40px 84px}
+.real h2{font-size:clamp(26px,3.2vw,36px)}
+.real dl{margin:24px 0;display:grid;gap:16px}.real dt{font-weight:700;font-size:18px}.real dd{margin:2px 0 0;color:var(--muted)}
+.real img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.duo{position:relative;padding-inline-end:15%}
+.duo video{position:absolute;right:0;bottom:-28px;width:27%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:5px solid #05101f;background:#0b1f3a}
+.more{font-weight:700}
+@media(max-width:860px){.real{grid-template-columns:minmax(0,1fr);padding-block:28px 64px}}
 </style>
-<section class="band"><div class="wrap">
-  <div><b data-t="b1n">0</b><span data-t="b1">serveur qui garde vos données</span></div><div><b data-t="b2n">AES-256</b><span data-t="b2">chiffrement optionnel, sur l’appareil</span></div>
-  <div><b data-t="b3n">3</b><span data-t="b3">langues : français, anglais, espagnol</span></div><div><b data-t="b4n">1</b><span data-t="b4">toucher pour le fichier d’assurance</span></div>
-</div></section>
+<section class="w real">
+  <div><h2 data-t="gr_t">Le vrai Gardo fait tout ça, sur tous vos appareils</h2>
+    <dl><div><dt data-t="gr1t">Photo, facture et garantie</dt><dd data-t="gr1">Chaque fiche garde aussi le numéro de série et le fournisseur à appeler.</dd></div>
+    <div><dt data-t="gr2t">Prêt pour l’assurance</dt><dd data-t="gr2">Un fichier Excel avec les photos, les prix et le total.</dd></div>
+    <div><dt data-t="gr3t">Vos données restent chez vous</dt><dd data-t="gr3">Dans votre Google Drive ou sur votre appareil, avec chiffrement si vous le voulez.</dd></div></dl>
+    <a class="btn p pg" href="gardo.html" data-t="gr_more">Voir la page complète de Gardo</a></div>
+  <div class="duo"><img id="gshot" src="img/fr/desktop.webp" alt="Gardo" width="1400" height="902"><video id="vid" muted loop playsinline controls preload="none" poster="img/fr/phone.webp" src="app/videos/gardo-fr.mp4" aria-label="Gardo"></video></div>
+</section>
 
 <style>
-.sec{padding-block:72px}
-.sec h2{font-size:clamp(30px,4vw,44px);font-weight:800;max-width:24ch}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
-.feat h3{font-size:20px;margin:14px 0 6px}
-.feat p{margin:0;color:var(--muted);font-size:16px}
-.fi{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--softink)}
-.fi svg{width:24px;height:24px}
-.feat:last-child .fi{background:var(--okb);color:var(--okk)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.slo{padding-top:72px;margin-top:20px}
+.port{align-items:flex-start;background:#0f3f86}
+.port>svg{align-self:flex-start}
+.port .obj.out .doc{opacity:.18}.port .obj.dead{cursor:default}
+#ship{transition:transform 1.8s cubic-bezier(.45,0,.4,1)}#ship.go{transform:translateX(196px)}
+#bob{animation:bob 3.6s ease-in-out infinite;transform-origin:310px 350px}@keyframes bob{0%,100%{transform:rotate(-1.4deg)}50%{transform:translateY(4px) rotate(1.4deg)}}
+#beam{animation:beam 5s ease-in-out infinite}@keyframes beam{0%,100%{opacity:.25}50%{opacity:.6}}
+.inv.env ul{flex:1 1 150px;min-height:150px;max-height:none;height:150px}
+.env li{padding:6px 0}
+.mini{min-height:44px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:14px;padding:0 12px;cursor:pointer}.mini:hover{border-color:var(--blue)}.mini:disabled{opacity:.5}
+.mini.r{background:var(--blue);border-color:var(--blue);color:#fff}
+.env label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.env input{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+@media(max-width:960px){.inv.env ul{height:auto;flex:none}}
+@media(max-width:600px){.port .hint{width:100%}}
 </style>
-<section class="sec" id="fonctions"><div class="wrap">
-  <h2 data-t="f_h">Tout votre inventaire, enfin au même endroit</h2>
-  <div class="grid"><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3 data-t="f1t">Photo et facture</h3><p data-t="f1">Photographiez l&#x27;objet, sa facture et l&#x27;étiquette du numéro de série. Le code-barres se lit tout seul.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3 data-t="f2t">Où est chaque chose</h3><p data-t="f2">Maison, garage, chalet, pièce, étagère : chaque fiche indique son emplacement, facile à mettre à jour.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 data-t="f3t">Garantie et fournisseur</h3><p data-t="f3">La date de fin de garantie et qui appeler : entreprise, personne-ressource, adresse et numéro de contrat.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span><h3 data-t="f4t">Prêt pour l’assurance</h3><p data-t="f4">Un fichier Excel avec les photos, les factures, les prix et le total, à envoyer à votre assureur.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="13" height="10" rx="1.5"/><rect x="16" y="8" width="6" height="12" rx="1.5"/><path d="M6 19h6"/></svg></span><h3 data-t="f5t">Sur tous vos appareils</h3><p data-t="f5">Photo prise au téléphone, détails complétés à l&#x27;ordinateur : tout se synchronise par votre Google Drive.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3 data-t="f6t">Chiffré avec votre mot de passe</h3><p data-t="f6">Activez le chiffrement : vos fiches et vos photos deviennent illisibles, même pour Google.</p></article></div>
-</div></section>
-
-<style>
-.show{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:center;padding-block:40px}
-.show.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
-.show.rev .txt{order:2}
-.show h3{font-size:clamp(26px,3.2vw,36px);font-weight:800}
-.show p{color:var(--muted);font-size:18px;margin:12px 0 0;max-width:46ch}
-.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:var(--panel)}
-.shot img{display:block;width:100%;height:auto}
-.stack{position:relative;padding-bottom:40px}
-.stack .shot:first-child{width:78%}
-.stack .shot.over{position:absolute;right:0;bottom:0;width:78%;border:3px solid var(--blue)}
-.xl{overflow-x:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--sh);background:#fff}
-.xl .bar{background:#107c41;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:10px 14px;position:sticky;left:0}
-.xl img{display:block;height:300px;width:auto;max-width:none}
-.note{font-size:13px;color:var(--muted);margin-top:8px}
-@media(max-width:860px){.show,.show.rev{grid-template-columns:minmax(0,1fr);gap:22px}.show.rev .txt{order:0}}
-</style>
-<section class="sec" style="padding-top:20px"><div class="wrap">
-  <div class="show"><div class="txt"><p class="k" data-t="s1k">Retrouvez</p><h3 data-t="s1t">Sachez où sont vos équipements</h3><p data-t="s1">Classés par catégorie et par emplacement, avec des sous-niveaux. Une recherche, et vous savez où se trouve la perceuse.</p></div>
-    <div><div class="shot"><img data-img="desktop" src="img/fr/desktop.webp" alt="" width="1400" height="902"></div><p class="note" data-t="sample">Captures réelles de Gardo, avec des exemples.</p></div></div>
-  <div class="show rev"><div class="txt"><p class="k" data-t="s2k">Garantie</p><h3 data-t="s2t">Encore couvert ? Qui appeler ?</h3><p data-t="s2">La fiche montre la date de fin de garantie en vert, avec le fournisseur juste dessous. Le jour où l&#x27;appareil brise, tout est là.</p></div>
-    <div class="stack"><div class="shot"><img data-img="provider" src="img/fr/provider.webp" alt="" width="674" height="708"></div><div class="shot over"><img data-img="card" src="img/fr/card.webp" alt="" width="849" height="446"></div></div></div>
-  <div class="show"><div class="txt"><p class="k" data-t="s3k">En cas de sinistre</p><h3 data-t="s3t">Un toucher : le fichier pour l’assureur</h3><p data-t="s3">Gardo crée le fichier Excel de votre inventaire, avec la photo de chaque objet et de sa facture, et le total. Vous choisissez ce qui y entre.</p></div>
-    <div class="xl"><div class="bar" id="xlname">inventaire-assurances.xlsx</div><img data-img="excel" src="img/fr/excel.webp" alt="" width="2900" height="456"></div></div>
-</div></section>
-
-<style>
-.dark{background:linear-gradient(160deg,var(--navy),#0e2a4f);color:#fff}
-.dark .k{color:var(--mint)}
-.secg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
-.secg ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
-.secg li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;color:#d7e4f2}
-.secg li svg{width:30px;height:30px;color:var(--mint)}
-.secg li.warn{color:#fff;font-weight:600}
-.secg li.warn svg{color:#ffcf70}
-.vs{display:grid;gap:14px}
-.vs .lbl{font-weight:700;font-size:15px;color:var(--sky);margin:0 0 6px}
-.vs .lbl.g{color:var(--mint)}
-.vs .shot{border-color:rgba(255,255,255,.15)}
-.code{background:#060f1d;border:2px solid #22c55e;border-radius:16px;padding:16px 18px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#86efac;white-space:pre;margin:0}
-@media(max-width:860px){.secg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.code{font-size:12px;padding:14px}}
-</style>
-<section class="sec dark" id="securite"><div class="wrap secg">
-  <div><p class="k" data-t="sec_k">Sécurité</p><h2 data-t="sec_t">Vos données vous appartiennent</h2>
-    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="sec_1">Gardo n&#x27;a aucun serveur. Votre inventaire reste dans votre propre Google Drive, ou seulement sur votre appareil.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="sec_2">Avec le chiffrement, chaque fiche et chaque photo est chiffrée sur l&#x27;appareil, en AES-256, avant d&#x27;être envoyée. Votre mot de passe ne quitte jamais votre appareil.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span data-t="sec_3">L&#x27;application ne voit que les fichiers qu&#x27;elle a créés (permission « drive.file » de Google).</span></li>
-    <li class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span data-t="sec_4">Important : un mot de passe oublié ne peut pas être récupéré, par personne.</span></li></ul></div>
-  <div class="vs"><div><p class="lbl" data-t="sec_you">Ce que vous voyez</p><div class="shot"><img data-img="card" src="img/fr/card.webp" alt="" width="849" height="446"></div></div>
-    <div><p class="lbl g" data-t="sec_g">Ce que Google voit dans votre Drive</p><pre class="code" id="cipher">&quot;enc&quot;: {&quot;alg&quot;: &quot;AES-GCM-256&quot;, &quot;kdf&quot;: &quot;PBKDF2-SHA256&quot;},
-&quot;equipements/eqmxtzys…&quot;: {
-  &quot;_e&quot;: &quot;xNxrOFt5wKpTT5M7.g/dLpXhElNzZ/…&quot;
-},
-&quot;equipements/eqmxtzyt…&quot;: {
-  &quot;_e&quot;: &quot;bkixdIVYQRmnvleN.9cDHdSh2tN4qg…&quot;
-},</pre></div></div>
-</div></section>
-
-<style>
-.pricing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:34px;max-width:900px}
-.plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px}
-.plan.main{border:2px solid var(--blue);box-shadow:0 20px 50px rgba(31,90,214,.18)}
-.plan h3{font-size:20px}
-.plan .amt{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
-.plan .amt small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;display:block;margin-top:8px;line-height:1.4}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1;align-content:start}
-.plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
-.plan li svg{width:20px;height:20px;color:var(--okk)}
-.plan .btn{width:100%}
-.plan .btn.o{background:var(--panel);color:var(--ink);border-color:var(--line)}
-.plan .btn.o:hover{background:var(--bg)}
-.pop{position:absolute;top:-13px;right:20px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.steps3 div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
-.steps3 b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-size:18px;margin-bottom:12px}
-.steps3 h3{font-size:19px;margin:0 0 6px}.steps3 p{margin:0;color:var(--muted);font-size:16px}
-@media(max-width:760px){.pricing,.steps3{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="sec" id="prix"><div class="wrap">
-  <p class="k" data-t="p_k">Prix</p><h2 data-t="p_t">Essayez gratuitement. Payez une seule fois.</h2>
-  <p style="color:var(--muted);font-size:18px;max-width:60ch;margin:14px 0 0" data-t="p_lead">Aucune carte de crédit pour l&#x27;essai. Si Gardo vous plaît, un seul paiement, et il est à vous pour de bon.</p>
-  <div class="pricing">
-    <div class="plan"><h3 data-t="p_trial">Essai gratuit</h3><div class="amt"><span data-t="p_trial_n">30 jours</span></div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_tr1">Toutes les fonctions</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_tr2">Sans carte de crédit</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_tr3">Vos fiches restent à vous, même après l’essai</span></li></ul><a class="btn o openapp" href="app/" data-t="p_trial_b">Commencer l’essai gratuit</a></div>
-    <div class="plan main"><span class="pop" data-t="p_pop">Le plus choisi</span><h3 data-t="p_full">Gardo complet</h3><div class="amt"><span id="price">20 $ CA</span><small data-t="p_once">une seule fois, taxes en sus selon votre région</small></div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_f1">Équipements illimités</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_f2">Sur tous vos appareils, avec le même compte</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_f3">Mises à jour comprises</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_f4">Paiement sécurisé : cartes, PayPal, Apple Pay</span></li></ul><a class="btn p buylink" href="#prix" target="_blank" rel="noopener" data-t="p_buy">Acheter maintenant</a></div>
+<section class="hero slo" id="sloop"><div class="w">
+  <div class="head"><h2 data-t="s_t" style="font-size:clamp(32px,4.2vw,48px)">Sloop envoie vos fichiers sur GitHub en quelques clics</h2><p data-t="s_lead">Chargez vos fichiers à bord, écrivez ce que vous avez changé, envoyez. Et si un fichier disparaît de votre ordinateur, Sloop va le rechercher.</p></div>
+  <div class="stage">
+    <div class="play">
+      <div class="scene port"><p class="hint" id="say" role="status"></p><svg id="port" viewBox="0 0 800 520" role="group" aria-label="Port"></svg></div>
+      <div class="inv env">
+        <h2 data-t="s_env">Votre envoi</h2>
+        <div class="tot"><div><b id="sa">0</b><span data-t="s_ab">à bord</span></div><div style="text-align:end"><b id="sh">0</b><span data-t="s_gh">sur GitHub</span></div></div>
+        <ul id="sl"></ul>
+        <div><label for="smsg" data-t="s_what">Qu’avez-vous changé ?</label><input id="smsg" maxlength="60" autocomplete="off"></div>
+        <button type="button" class="btn p" id="sgo" data-t="s_send">Enregistrer et envoyer</button>
+      </div>
+    </div>
+    <div class="buy"><img src="img/sloop/icone.png" alt="">
+      <div><b>Sloop, <span id="sprix"></span></b><p data-t="s_req">Windows, Mac et Linux, en français et en anglais. Git doit être installé sur l’ordinateur.</p></div>
+      <div class="act"><a class="btn s" href="https://github.com/Bouly47/sloop/releases" id="sall" data-t="s_all">Autres systèmes</a><a class="btn p" id="sget" href="https://github.com/Bouly47/sloop/releases/latest"></a></div>
+      <p class="full" id="ssoon" role="status" hidden data-t="s_soon">Le paiement en ligne ouvre bientôt. Sloop sera en vente ici dès son ouverture.</p>
+      <p class="full" data-t="s_warn">Au premier lancement, Windows ou Mac peut afficher un avertissement, car l’application n’est pas signée. Sur Windows : « Informations complémentaires », puis « Exécuter quand même ».</p>
+    </div>
   </div>
-  <h3 style="font-size:clamp(24px,3vw,32px);margin-top:56px" data-t="m_t">Devenir membre en 3 étapes</h3>
-  <div class="steps3"><div><b>1</b><h3 data-t="m1t">Commencez l’essai</h3><p data-t="m1">Ouvrez Gardo et installez-le. Votre essai de 30 jours commence tout de suite, sans inscription.</p></div><div><b>2</b><h3 data-t="m2t">Achetez Gardo</h3><p data-t="m2">Paiement sécurisé par Lemon Squeezy. Vous recevez par courriel votre reçu et votre clé de licence.</p></div><div><b>3</b><h3 data-t="m3t">Activez votre clé</h3><p data-t="m3">Dans Gardo : ⚙ → Licence → collez la clé. Elle suit votre compte sur tous vos appareils.</p></div></div>
+  <p class="small" data-t="s_note">Démonstration simplifiée. Aucun fichier de votre ordinateur n’est lu ni envoyé.</p>
+</div></section>
+<section class="w"><div class="real"><div><h2 data-t="sr_t">Le vrai Sloop ressemble à vos dossiers Windows</h2>
+    <dl><div><dt data-t="sr1t">Fichiers seuls ou dossiers entiers</dt><dd data-t="sr1">Ajoutez, renommez et supprimez comme dans l’Explorateur.</dd></div>
+    <div><dt data-t="sr2t">Rien ne se supprime par accident</dt><dd data-t="sr2">Une suppression demande toujours votre accord avant de partir sur GitHub.</dd></div>
+    <div><dt data-t="sr3t">Création du dépôt comprise</dt><dd data-t="sr3">Sloop crée le dépôt GitHub pour vous, sans passer par le site.</dd></div></dl><a class="btn p ps" href="sloop.html" data-t="sr_more">Voir la page complète de Sloop</a></div>
+    <img id="sshot" src="img/sloop/fichiers-fr.webp" alt="Sloop" width="1540" height="952" loading="lazy"></div>
 </div></section>
 
 <style>
-.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start;margin-top:30px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.tabs button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--sh)}
-.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
-.card li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-.card li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
-.card .btn{margin-top:22px;width:100%}
-.inote{color:var(--muted);margin:16px 0 0;font-size:15px}
-.inst .shot{max-width:420px;justify-self:center}
-@media(max-width:860px){.inst{grid-template-columns:minmax(0,1fr)}}
+.ach{padding-block:80px}
+.ach ol{list-style:none;counter-reset:s;margin:34px 0 56px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.ach li{counter-increment:s;border-top:3px solid var(--blue);padding-top:16px}
+.ach li h3{font-size:21px;margin-bottom:6px}.ach li h3::before{content:counter(s) ". "}.ach li p{color:var(--muted)}
+.cmp{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{text-align:start;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+.cmp thead th{font-size:21px;font-weight:800}.cmp tbody th{font-weight:600;color:var(--muted);width:24%}
+.cmp td b{font-size:24px;font-weight:800}
+@media(max-width:760px){.ach ol{grid-template-columns:minmax(0,1fr);gap:26px}.cmp{font-size:15px}.cmp th,.cmp td{padding:12px 6px}.cmp .btn{padding:0 10px;font-size:14px;width:100%}.cmp td b{font-size:19px}}
 </style>
-<section class="sec" id="installer"><div class="wrap">
-  <p class="k" data-t="i_k">Installer</p><h2 data-t="i_t">Installez Gardo en une minute</h2>
-  <p style="color:var(--muted);font-size:18px;max-width:60ch;margin:14px 0 0" data-t="i_lead">Aucune boutique d&#x27;applications : Gardo s&#x27;installe depuis votre navigateur et s&#x27;ouvre ensuite comme une vraie application, même sans Internet.</p>
-  <div class="inst"><div>
-    <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="a" aria-selected="true" data-t="tab_a">Android</button><button type="button" role="tab" data-tab="i" aria-selected="false" data-t="tab_i">iPhone et iPad</button><button type="button" role="tab" data-tab="c" aria-selected="false" data-t="tab_c">Ordinateur</button></div>
-    <div class="card"><ol data-pane="a"><li data-t="a1">Touchez « Ouvrir Gardo » ci-dessous, dans Chrome.</li><li data-t="a2">Touchez « Installer l’application » dans la bannière du bas (ou menu ⋮ → Installer l’application).</li><li data-t="a3">L&#x27;icône Gardo apparaît sur votre écran d&#x27;accueil.</li></ol><ol data-pane="i" hidden><li data-t="i1">Touchez « Ouvrir Gardo » ci-dessous, dans Safari.</li><li data-t="i2">Touchez le bouton Partager (le carré avec une flèche).</li><li data-t="i3">Choisissez « Sur l’écran d’accueil », puis « Ajouter ».</li></ol><ol data-pane="c" hidden><li data-t="c1">Cliquez sur « Ouvrir Gardo » ci-dessous, dans Chrome ou Edge.</li><li data-t="c2">Cliquez sur l&#x27;icône d&#x27;installation dans la barre d&#x27;adresse, ou dans Gardo : ⚙ → « Créer un raccourci sur le bureau ».</li><li data-t="c3">Gardo s’ouvre dans sa propre fenêtre, comme un logiciel.</li></ol>
-      <a class="btn p openapp" href="app/" data-t="open">Ouvrir Gardo</a>
-      <p class="inote" data-t="i_note">À la première ouverture, une courte présentation vous guide. Choisissez ensuite Google Drive pour vos appareils, ou « Seulement sur cet appareil ».</p></div>
-  </div>
-  <div class="shot"><img data-img="encrypt" src="img/fr/encrypt.webp" alt="" width="815" height="1140"></div></div>
-</div></section>
+<section class="ach w" id="achat">
+  <h2 data-t="a_t">De l’essai à l’achat en trois étapes</h2>
+  <ol><li><h3 data-t="a1t">Essayez</h3><p data-t="a1">Les deux produits s’essaient ici. Chez vous, Gardo est gratuit pendant 30 jours, sans carte de crédit.</p></li>
+  <li><h3 data-t="a2t">Payez une seule fois</h3><p data-t="a2">Le paiement passe par Lemon Squeezy, qui s’occupe des taxes et vous envoie le reçu. Il n’y a pas d’abonnement.</p></li>
+  <li><h3 data-t="a3t">Activez</h3><p data-t="a3">Votre clé Gardo arrive par courriel. Collez-la dans Gardo, sous Licence, et elle suit votre compte. Pour Sloop, le courriel contient le lien de téléchargement.</p></li></ol>
+  <table class="cmp"><thead><tr><td></td><th scope="col">Gardo</th><th scope="col">Sloop</th></tr></thead><tbody>
+  <tr><th scope="row" data-t="c1">Pour</th><td data-t="c1g">Garder la trace de ce que vous possédez</td><td data-t="c1s">Déposer ses fichiers sur GitHub</td></tr>
+  <tr><th scope="row" data-t="c2">Prix</th><td><b id="cg">19,99 $ CA</b><br><span data-t="c2g">une seule fois, plus taxes</span></td><td><b id="cs"></b><br><span id="csx" data-t="c2g">une seule fois, plus taxes</span></td></tr>
+  <tr><th scope="row" data-t="c3">Appareils</th><td data-t="c3g">Téléphone, tablette et ordinateur</td><td data-t="c3s">Ordinateur Windows, Mac ou Linux</td></tr>
+  <tr><th scope="row" data-t="c4">Langues</th><td data-t="c4g">Français, anglais, espagnol</td><td data-t="c4s">Français, anglais</td></tr>
+  <tr><th scope="row" data-t="c5">Obtenir</th><td><a class="btn p openapp" href="app/" data-t="c5g">Essayer Gardo</a></td><td><a class="btn p" id="cget" href="https://github.com/Bouly47/sloop/releases/latest"></a></td></tr>
+  </tbody></table>
+</section>
 
 <style>
-#questions details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 20px;margin-top:12px}
-#questions summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;list-style-position:outside}
-#questions details p{margin:0 0 18px;color:var(--muted)}
-.qa{max-width:820px;margin-top:26px}
+.qa{background:var(--alt);padding-block:72px}
+.qa .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 52px}
+.qa details{border-bottom:1px solid var(--line)}.qa summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0}.qa details p{color:var(--muted);padding-bottom:18px;max-width:66ch}
+footer{background:var(--navy);color:#d3dfee;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding-block:26px}
+footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}footer span{margin-inline-start:auto}
+@media(max-width:760px){.qa .w{grid-template-columns:minmax(0,1fr)}footer span{margin:0;width:100%}}
 </style>
-<section class="sec" id="questions" style="padding-top:20px"><div class="wrap">
-  <h2 data-t="q_t">Questions fréquentes</h2><div class="qa"><details><summary data-t="q7">Combien coûte Gardo ?</summary><p data-t="a_7">20 $ CA, payés une seule fois, plus les taxes de votre région. Il n’y a pas d’abonnement.</p></details><details><summary data-t="q8">Que se passe-t-il à la fin de l’essai ?</summary><p data-t="a_8">Vos fiches restent visibles et vous pouvez toujours exporter le fichier pour l’assurance. Pour ajouter ou modifier des équipements, il suffit d’acheter Gardo.</p></details><details><summary data-t="q1">Mes données sont-elles en sécurité ?</summary><p data-t="a_1">Oui. Gardo n&#x27;a aucun serveur : rien n&#x27;est gardé ailleurs que dans votre Google Drive ou sur votre appareil. Vous pouvez en plus chiffrer tout avec votre propre mot de passe.</p></details><details><summary data-t="q2">Ai-je besoin d’un compte Google ?</summary><p data-t="a_2">Non. Le mode « Seulement sur cet appareil » fonctionne sans compte, photos comprises. Google Drive sert à retrouver votre inventaire sur plusieurs appareils.</p></details><details><summary data-t="q3">Est-ce que ça fonctionne sans Internet ?</summary><p data-t="a_3">Oui. Une fois installé, Gardo s&#x27;ouvre et enregistre sans Internet. Avec Google Drive, tout se synchronise au retour du réseau.</p></details><details><summary data-t="q4">Et si j’oublie mon mot de passe de chiffrement ?</summary><p data-t="a_4">Personne ne peut le récupérer, pas même le créateur de Gardo : c&#x27;est ce qui garantit que personne d&#x27;autre ne lit vos données. Le chiffrement est optionnel.</p></details><details><summary data-t="q5">Quels pays et quelles langues ?</summary><p data-t="a_5">Gardo est en français, en anglais et en espagnol, et s&#x27;adapte à tous les pays : monnaie, format des adresses et des dates.</p></details><details><summary data-t="q6">Que reçoit mon assureur ?</summary><p data-t="a_6">Un fichier Excel avec, pour chaque objet choisi : la photo, la facture, l&#x27;emplacement, le prix, l&#x27;année, le numéro de série, la garantie et le total.</p></details></div>
-</div></section>
-
-<style>
-.end{text-align:center;padding-block:64px}
-.end img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.end h2{font-size:clamp(30px,4vw,46px);margin:18px auto 8px;max-width:none}
-.end p{color:#c9d8ea;margin:0 0 26px;font-size:19px}
-.end .ctas{justify-content:center}
-footer{background:#081427;color:#9fb1c6;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:22px}
-footer a{color:#c9d8ea}
-footer span{margin-inline-start:auto}
-</style>
-<section class="dark end"><div class="wrap">
-  <img src="img/icon-512.png" alt="Gardo"><h2 data-t="end_t">Gardez tout. Retrouvez tout.</h2><p data-t="end">Commencez votre inventaire aujourd’hui.</p>
-  <div class="ctas"><a class="btn p" href="#installer" data-t="cta">Installer Gardo</a><a class="btn s openapp" href="app/" data-t="open">Ouvrir Gardo</a></div>
-</div></section>
-<footer><div class="wrap"><a href="app/confidentialite.html" id="privlink" data-t="priv">Politique de confidentialité</a><a href="app/guide.html" id="guidelink" data-t="guide">Guide d’installation</a><a href="conditions.html" id="termslink" data-t="terms">Conditions de vente</a><span>© Gardo</span></div></footer>
+<section class="qa" id="questions"><div class="w"><h2 data-t="q_t">Questions fréquentes</h2><div>
+  <details open><summary data-t="q1">Que se passe-t-il à la fin de l’essai de Gardo ?</summary><p data-t="r1">Vos fiches restent visibles et vous pouvez toujours exporter le fichier pour l’assurance. L’achat permet de continuer à ajouter et à modifier.</p></details>
+  <details><summary data-t="q2">Où sont gardées mes données ?</summary><p data-t="r2">Avec Gardo, dans votre Google Drive ou seulement sur votre appareil. Avec Sloop, sur votre ordinateur et dans votre propre compte GitHub.</p></details>
+  <details><summary data-t="q3">Mes numéros de carte passent-ils par ce site ?</summary><p data-t="r3">Non. Vous les entrez chez Lemon Squeezy, le service de paiement. Ce site ne les voit jamais.</p></details>
+  <details><summary data-t="q4">Puis-je utiliser Gardo sans compte Google ?</summary><p data-t="r4">Oui, avec le mode « Seulement sur cet appareil ». Le compte Google sert à retrouver votre inventaire sur plusieurs appareils.</p></details>
+  <details><summary data-t="q5">Dois-je connaître Git pour utiliser Sloop ?</summary><p data-t="r5">Non. Git doit être installé, mais Sloop s’occupe des commandes. Il vous faut aussi un compte GitHub, qui est gratuit.</p></details>
+</div></div></section>
+</main>
+<footer><div class="w"><a class="pg" href="gardo.html">Gardo</a><a class="ps" href="sloop.html">Sloop</a><a id="fc" href="conditions.html" data-t="f_c">Conditions de vente</a><a id="fp" href="app/confidentialite.html" data-t="f_p">Confidentialité de Gardo</a><a id="fs" href="sloop-confidentialite.html" data-t="f_s">Confidentialité de Sloop</a><a id="fm" hidden></a><span>© <b data-nom>Alain Boily</b></span></div></footer>
 
 <script>
 {
-const T = {"fr": {"nav_f": "Fonctions", "nav_s": "Sécurité", "nav_i": "Installer", "nav_q": "Questions", "cta": "Installer Gardo", "open": "Ouvrir Gardo", "h1": "Tout ce que vous possédez, protégé et retrouvé en un instant.", "lead": "Gardo garde la photo, la facture, l'emplacement et la garantie de chacun de vos équipements. En cas de vol, d'incendie ou de dégât d'eau, le fichier pour votre assureur est prêt en un toucher.", "t1": "Aucun serveur : vos données restent chez vous", "t2": "Chiffrement avec votre mot de passe", "t3": "Fonctionne même sans Internet", "sound": "Activer le son", "b1n": "0", "b1": "serveur qui garde vos données", "b2n": "AES-256", "b2": "chiffrement optionnel, sur l’appareil", "b3n": "3", "b3": "langues : français, anglais, espagnol", "b4n": "1", "b4": "toucher pour le fichier d’assurance", "f_h": "Tout votre inventaire, enfin au même endroit", "f1t": "Photo et facture", "f1": "Photographiez l'objet, sa facture et l'étiquette du numéro de série. Le code-barres se lit tout seul.", "f2t": "Où est chaque chose", "f2": "Maison, garage, chalet, pièce, étagère : chaque fiche indique son emplacement, facile à mettre à jour.", "f3t": "Garantie et fournisseur", "f3": "La date de fin de garantie et qui appeler : entreprise, personne-ressource, adresse et numéro de contrat.", "f4t": "Prêt pour l’assurance", "f4": "Un fichier Excel avec les photos, les factures, les prix et le total, à envoyer à votre assureur.", "f5t": "Sur tous vos appareils", "f5": "Photo prise au téléphone, détails complétés à l'ordinateur : tout se synchronise par votre Google Drive.", "f6t": "Chiffré avec votre mot de passe", "f6": "Activez le chiffrement : vos fiches et vos photos deviennent illisibles, même pour Google.", "s1k": "Retrouvez", "s1t": "Sachez où sont vos équipements", "s1": "Classés par catégorie et par emplacement, avec des sous-niveaux. Une recherche, et vous savez où se trouve la perceuse.", "s2k": "Garantie", "s2t": "Encore couvert ? Qui appeler ?", "s2": "La fiche montre la date de fin de garantie en vert, avec le fournisseur juste dessous. Le jour où l'appareil brise, tout est là.", "s3k": "En cas de sinistre", "s3t": "Un toucher : le fichier pour l’assureur", "s3": "Gardo crée le fichier Excel de votre inventaire, avec la photo de chaque objet et de sa facture, et le total. Vous choisissez ce qui y entre.", "sec_k": "Sécurité", "sec_t": "Vos données vous appartiennent", "sec_1": "Gardo n'a aucun serveur. Votre inventaire reste dans votre propre Google Drive, ou seulement sur votre appareil.", "sec_2": "Avec le chiffrement, chaque fiche et chaque photo est chiffrée sur l'appareil, en AES-256, avant d'être envoyée. Votre mot de passe ne quitte jamais votre appareil.", "sec_3": "L'application ne voit que les fichiers qu'elle a créés (permission « drive.file » de Google).", "sec_4": "Important : un mot de passe oublié ne peut pas être récupéré, par personne.", "sec_you": "Ce que vous voyez", "sec_g": "Ce que Google voit dans votre Drive", "i_k": "Installer", "i_t": "Installez Gardo en une minute", "i_lead": "Aucune boutique d'applications : Gardo s'installe depuis votre navigateur et s'ouvre ensuite comme une vraie application, même sans Internet.", "tab_a": "Android", "tab_i": "iPhone et iPad", "tab_c": "Ordinateur", "a1": "Touchez « Ouvrir Gardo » ci-dessous, dans Chrome.", "a2": "Touchez « Installer l’application » dans la bannière du bas (ou menu ⋮ → Installer l’application).", "a3": "L'icône Gardo apparaît sur votre écran d'accueil.", "i1": "Touchez « Ouvrir Gardo » ci-dessous, dans Safari.", "i2": "Touchez le bouton Partager (le carré avec une flèche).", "i3": "Choisissez « Sur l’écran d’accueil », puis « Ajouter ».", "c1": "Cliquez sur « Ouvrir Gardo » ci-dessous, dans Chrome ou Edge.", "c2": "Cliquez sur l'icône d'installation dans la barre d'adresse, ou dans Gardo : ⚙ → « Créer un raccourci sur le bureau ».", "c3": "Gardo s’ouvre dans sa propre fenêtre, comme un logiciel.", "i_note": "À la première ouverture, une courte présentation vous guide. Choisissez ensuite Google Drive pour vos appareils, ou « Seulement sur cet appareil ».", "q_t": "Questions fréquentes", "q1": "Mes données sont-elles en sécurité ?", "a_1": "Oui. Gardo n'a aucun serveur : rien n'est gardé ailleurs que dans votre Google Drive ou sur votre appareil. Vous pouvez en plus chiffrer tout avec votre propre mot de passe.", "q2": "Ai-je besoin d’un compte Google ?", "a_2": "Non. Le mode « Seulement sur cet appareil » fonctionne sans compte, photos comprises. Google Drive sert à retrouver votre inventaire sur plusieurs appareils.", "q3": "Est-ce que ça fonctionne sans Internet ?", "a_3": "Oui. Une fois installé, Gardo s'ouvre et enregistre sans Internet. Avec Google Drive, tout se synchronise au retour du réseau.", "q4": "Et si j’oublie mon mot de passe de chiffrement ?", "a_4": "Personne ne peut le récupérer, pas même le créateur de Gardo : c'est ce qui garantit que personne d'autre ne lit vos données. Le chiffrement est optionnel.", "q5": "Quels pays et quelles langues ?", "a_5": "Gardo est en français, en anglais et en espagnol, et s'adapte à tous les pays : monnaie, format des adresses et des dates.", "q6": "Que reçoit mon assureur ?", "a_6": "Un fichier Excel avec, pour chaque objet choisi : la photo, la facture, l'emplacement, le prix, l'année, le numéro de série, la garantie et le total.", "end_t": "Gardez tout. Retrouvez tout.", "end": "Commencez votre inventaire aujourd’hui.", "priv": "Politique de confidentialité", "guide": "Guide d’installation", "sample": "Captures réelles de Gardo, avec des exemples.", "nav_p": "Prix", "p_k": "Prix", "p_t": "Essayez gratuitement. Payez une seule fois.", "p_lead": "Aucune carte de crédit pour l'essai. Si Gardo vous plaît, un seul paiement, et il est à vous pour de bon.", "p_trial": "Essai gratuit", "p_trial_n": "30 jours", "p_tr1": "Toutes les fonctions", "p_tr2": "Sans carte de crédit", "p_tr3": "Vos fiches restent à vous, même après l’essai", "p_trial_b": "Commencer l’essai gratuit", "p_full": "Gardo complet", "p_once": "une seule fois, taxes en sus selon votre région", "p_f1": "Équipements illimités", "p_f2": "Sur tous vos appareils, avec le même compte", "p_f3": "Mises à jour comprises", "p_f4": "Paiement sécurisé : cartes, PayPal, Apple Pay", "p_buy": "Acheter maintenant", "p_pop": "Le plus choisi", "m_t": "Devenir membre en 3 étapes", "m1t": "Commencez l’essai", "m1": "Ouvrez Gardo et installez-le. Votre essai de 30 jours commence tout de suite, sans inscription.", "m2t": "Achetez Gardo", "m2": "Paiement sécurisé par Lemon Squeezy. Vous recevez par courriel votre reçu et votre clé de licence.", "m3t": "Activez votre clé", "m3": "Dans Gardo : ⚙ → Licence → collez la clé. Elle suit votre compte sur tous vos appareils.", "q7": "Combien coûte Gardo ?", "a_7": "20 $ CA, payés une seule fois, plus les taxes de votre région. Il n’y a pas d’abonnement.", "q8": "Que se passe-t-il à la fin de l’essai ?", "a_8": "Vos fiches restent visibles et vous pouvez toujours exporter le fichier pour l’assurance. Pour ajouter ou modifier des équipements, il suffit d’acheter Gardo.", "terms": "Conditions de vente"}, "en": {"nav_f": "Features", "nav_s": "Security", "nav_i": "Install", "nav_q": "Questions", "cta": "Install Gardo", "open": "Open Gardo", "h1": "Everything you own, protected and found in an instant.", "lead": "Gardo keeps the photo, receipt, location and warranty of every item you own. After a theft, fire or water damage, the file for your insurer is ready in one tap.", "t1": "No server: your data stays with you", "t2": "Encryption with your own password", "t3": "Works even offline", "sound": "Turn sound on", "b1n": "0", "b1": "servers holding your data", "b2n": "AES-256", "b2": "optional encryption, on the device", "b3n": "3", "b3": "languages: French, English, Spanish", "b4n": "1", "b4": "tap for the insurance file", "f_h": "Your whole inventory, finally in one place", "f1t": "Photo and receipt", "f1": "Photograph the item, its receipt and the serial-number label. The barcode is read for you.", "f2t": "Where everything is", "f2": "House, garage, cottage, room, shelf: each item shows its location, easy to update.", "f3t": "Warranty and provider", "f3": "The warranty end date and who to call: company, contact person, address and contract number.", "f4t": "Ready for insurance", "f4": "An Excel file with photos, receipts, prices and the total, to send to your insurer.", "f5t": "On all your devices", "f5": "Photo taken on the phone, details finished on the computer: everything syncs through your Google Drive.", "f6t": "Encrypted with your password", "f6": "Turn on encryption: your items and photos become unreadable, even for Google.", "s1k": "Find", "s1t": "Know where your things are", "s1": "Sorted by category and location, with sub-levels. One search, and you know where the drill is.", "s2k": "Warranty", "s2t": "Still covered? Who to call?", "s2": "The item shows the warranty end date in green, with the provider right below. The day it breaks, everything is there.", "s3k": "If disaster strikes", "s3t": "One tap: the file for your insurer", "s3": "Gardo builds the Excel file of your inventory, with a photo of each item and its receipt, and the total. You choose what goes in.", "sec_k": "Security", "sec_t": "Your data belongs to you", "sec_1": "Gardo has no server. Your inventory stays in your own Google Drive, or only on your device.", "sec_2": "With encryption on, every item and photo is encrypted on the device, with AES-256, before it is sent. Your password never leaves your device.", "sec_3": "The app only sees the files it created (Google’s “drive.file” permission).", "sec_4": "Important: a forgotten password can’t be recovered, by anyone.", "sec_you": "What you see", "sec_g": "What Google sees in your Drive", "i_k": "Install", "i_t": "Install Gardo in a minute", "i_lead": "No app store: Gardo installs from your browser and then opens like a real app, even offline.", "tab_a": "Android", "tab_i": "iPhone and iPad", "tab_c": "Computer", "a1": "Tap “Open Gardo” below, in Chrome.", "a2": "Tap “Install app” in the bottom banner (or menu ⋮ → Install app).", "a3": "The Gardo icon appears on your home screen.", "i1": "Tap “Open Gardo” below, in Safari.", "i2": "Tap the Share button (the square with an arrow).", "i3": "Choose “Add to Home Screen”, then “Add”.", "c1": "Click “Open Gardo” below, in Chrome or Edge.", "c2": "Click the install icon in the address bar, or in Gardo: ⚙ → “Create a desktop shortcut”.", "c3": "Gardo opens in its own window, like a program.", "i_note": "The first time, a short tour guides you. Then choose Google Drive for all your devices, or “Only on this device”.", "q_t": "Frequently asked questions", "q1": "Is my data safe?", "a_1": "Yes. Gardo has no server: nothing is kept anywhere but your Google Drive or your device. You can also encrypt everything with your own password.", "q2": "Do I need a Google account?", "a_2": "No. “Only on this device” mode works without an account, photos included. Google Drive lets you find your inventory on several devices.", "q3": "Does it work offline?", "a_3": "Yes. Once installed, Gardo opens and saves without internet. With Google Drive, everything syncs when you’re back online.", "q4": "What if I forget my encryption password?", "a_4": "No one can recover it, not even Gardo’s maker: that is what guarantees no one else reads your data. Encryption is optional.", "q5": "Which countries and languages?", "a_5": "Gardo is in French, English and Spanish, and adapts to every country: currency, address and date formats.", "q6": "What does my insurer get?", "a_6": "An Excel file with, for each chosen item: the photo, receipt, location, price, year, serial number, warranty and the total.", "end_t": "Keep it safe. Find it fast.", "end": "Start your inventory today.", "priv": "Privacy policy", "guide": "Installation guide", "sample": "Real Gardo screenshots, with sample items.", "nav_p": "Pricing", "p_k": "Pricing", "p_t": "Try it free. Pay once.", "p_lead": "No credit card for the trial. If you like Gardo, one single payment and it’s yours for good.", "p_trial": "Free trial", "p_trial_n": "30 days", "p_tr1": "Every feature", "p_tr2": "No credit card", "p_tr3": "Your items stay yours, even after the trial", "p_trial_b": "Start the free trial", "p_full": "Full Gardo", "p_once": "one time, plus taxes depending on your region", "p_f1": "Unlimited items", "p_f2": "On all your devices, with the same account", "p_f3": "Updates included", "p_f4": "Secure payment: cards, PayPal, Apple Pay", "p_buy": "Buy now", "p_pop": "Most chosen", "m_t": "Become a member in 3 steps", "m1t": "Start the trial", "m1": "Open Gardo and install it. Your 30-day trial starts right away, no sign-up.", "m2t": "Buy Gardo", "m2": "Secure payment by Lemon Squeezy. You get your receipt and your licence key by email.", "m3t": "Activate your key", "m3": "In Gardo: ⚙ → Licence → paste the key. It follows your account on all your devices.", "q7": "How much does Gardo cost?", "a_7": "CA$20, paid once, plus your region’s taxes. There is no subscription.", "q8": "What happens when the trial ends?", "a_8": "Your items stay visible and you can still export the insurance file. To add or edit items, just buy Gardo.", "terms": "Terms of sale"}, "es": {"nav_f": "Funciones", "nav_s": "Seguridad", "nav_i": "Instalar", "nav_q": "Preguntas", "cta": "Instalar Gardo", "open": "Abrir Gardo", "h1": "Todo lo que tiene, protegido y encontrado en un instante.", "lead": "Gardo guarda la foto, la factura, la ubicación y la garantía de cada uno de sus equipos. En caso de robo, incendio o daños por agua, el archivo para su aseguradora está listo con un toque.", "t1": "Sin servidor: sus datos se quedan con usted", "t2": "Cifrado con su propia contraseña", "t3": "Funciona incluso sin Internet", "sound": "Activar el sonido", "b1n": "0", "b1": "servidores que guarden sus datos", "b2n": "AES-256", "b2": "cifrado opcional, en el dispositivo", "b3n": "3", "b3": "idiomas: francés, inglés, español", "b4n": "1", "b4": "toque para el archivo del seguro", "f_h": "Todo su inventario, por fin en un solo lugar", "f1t": "Foto y factura", "f1": "Fotografíe el objeto, su factura y la etiqueta del número de serie. El código de barras se lee solo.", "f2t": "Dónde está cada cosa", "f2": "Casa, garaje, cabaña, habitación, estante: cada ficha indica su ubicación, fácil de actualizar.", "f3t": "Garantía y proveedor", "f3": "La fecha de fin de la garantía y a quién llamar: empresa, persona de contacto, dirección y número de contrato.", "f4t": "Listo para el seguro", "f4": "Un archivo Excel con las fotos, las facturas, los precios y el total, para enviar a su aseguradora.", "f5t": "En todos sus dispositivos", "f5": "La foto con el teléfono, los detalles en la computadora: todo se sincroniza por su Google Drive.", "f6t": "Cifrado con su contraseña", "f6": "Active el cifrado: sus fichas y fotos se vuelven ilegibles, incluso para Google.", "s1k": "Encuentre", "s1t": "Sepa dónde están sus equipos", "s1": "Ordenados por categoría y ubicación, con subniveles. Una búsqueda y sabe dónde está el taladro.", "s2k": "Garantía", "s2t": "¿Sigue cubierto? ¿A quién llamar?", "s2": "La ficha muestra la fecha de fin de la garantía en verde, con el proveedor justo debajo. El día que se avería, todo está ahí.", "s3k": "En caso de siniestro", "s3t": "Un toque: el archivo para la aseguradora", "s3": "Gardo crea el archivo Excel de su inventario, con la foto de cada objeto y de su factura, y el total. Usted elige qué entra.", "sec_k": "Seguridad", "sec_t": "Sus datos le pertenecen", "sec_1": "Gardo no tiene ningún servidor. Su inventario se queda en su propio Google Drive, o solo en su dispositivo.", "sec_2": "Con el cifrado, cada ficha y cada foto se cifra en el dispositivo, con AES-256, antes de enviarse. Su contraseña nunca sale de su dispositivo.", "sec_3": "La aplicación solo ve los archivos que creó (permiso «drive.file» de Google).", "sec_4": "Importante: una contraseña olvidada no se puede recuperar, por nadie.", "sec_you": "Lo que usted ve", "sec_g": "Lo que Google ve en su Drive", "i_k": "Instalar", "i_t": "Instale Gardo en un minuto", "i_lead": "Sin tienda de aplicaciones: Gardo se instala desde su navegador y luego se abre como una aplicación de verdad, incluso sin Internet.", "tab_a": "Android", "tab_i": "iPhone y iPad", "tab_c": "Computadora", "a1": "Toque «Abrir Gardo» aquí abajo, en Chrome.", "a2": "Toque «Instalar la aplicación» en el aviso de abajo (o menú ⋮ → Instalar la aplicación).", "a3": "El icono de Gardo aparece en su pantalla de inicio.", "i1": "Toque «Abrir Gardo» aquí abajo, en Safari.", "i2": "Toque el botón Compartir (el cuadrado con una flecha).", "i3": "Elija «Agregar a inicio» y luego «Agregar».", "c1": "Haga clic en «Abrir Gardo» aquí abajo, en Chrome o Edge.", "c2": "Haga clic en el icono de instalación de la barra de direcciones, o en Gardo: ⚙ → «Crear un acceso directo en el escritorio».", "c3": "Gardo se abre en su propia ventana, como un programa.", "i_note": "La primera vez, una breve presentación le guía. Luego elija Google Drive para sus dispositivos, o «Solo en este dispositivo».", "q_t": "Preguntas frecuentes", "q1": "¿Mis datos están seguros?", "a_1": "Sí. Gardo no tiene ningún servidor: nada se guarda en otro lugar que no sea su Google Drive o su dispositivo. Además, puede cifrarlo todo con su propia contraseña.", "q2": "¿Necesito una cuenta de Google?", "a_2": "No. El modo «Solo en este dispositivo» funciona sin cuenta, fotos incluidas. Google Drive sirve para encontrar su inventario en varios dispositivos.", "q3": "¿Funciona sin Internet?", "a_3": "Sí. Una vez instalada, Gardo se abre y guarda sin Internet. Con Google Drive, todo se sincroniza al volver la conexión.", "q4": "¿Y si olvido mi contraseña de cifrado?", "a_4": "Nadie puede recuperarla, ni siquiera el creador de Gardo: eso garantiza que nadie más lea sus datos. El cifrado es opcional.", "q5": "¿Qué países e idiomas?", "a_5": "Gardo está en francés, inglés y español, y se adapta a todos los países: moneda, formato de direcciones y fechas.", "q6": "¿Qué recibe mi aseguradora?", "a_6": "Un archivo Excel con, para cada objeto elegido: la foto, la factura, la ubicación, el precio, el año, el número de serie, la garantía y el total.", "end_t": "Guárdalo todo. Encuéntralo todo.", "end": "Empiece su inventario hoy.", "priv": "Política de privacidad", "guide": "Guía de instalación", "sample": "Capturas reales de Gardo, con ejemplos.", "nav_p": "Precio", "p_k": "Precio", "p_t": "Pruébelo gratis. Pague una sola vez.", "p_lead": "Sin tarjeta de crédito para la prueba. Si le gusta Gardo, un solo pago y es suyo para siempre.", "p_trial": "Prueba gratuita", "p_trial_n": "30 días", "p_tr1": "Todas las funciones", "p_tr2": "Sin tarjeta de crédito", "p_tr3": "Sus fichas siguen siendo suyas, incluso después de la prueba", "p_trial_b": "Empezar la prueba gratuita", "p_full": "Gardo completo", "p_once": "un solo pago, más impuestos según su región", "p_f1": "Equipos ilimitados", "p_f2": "En todos sus dispositivos, con la misma cuenta", "p_f3": "Actualizaciones incluidas", "p_f4": "Pago seguro: tarjetas, PayPal, Apple Pay", "p_buy": "Comprar ahora", "p_pop": "El más elegido", "m_t": "Hágase miembro en 3 pasos", "m1t": "Empiece la prueba", "m1": "Abra Gardo e instálelo. Su prueba de 30 días empieza enseguida, sin registro.", "m2t": "Compre Gardo", "m2": "Pago seguro con Lemon Squeezy. Recibe por correo su recibo y su clave de licencia.", "m3t": "Active su clave", "m3": "En Gardo: ⚙ → Licencia → pegue la clave. Sigue a su cuenta en todos sus dispositivos.", "q7": "¿Cuánto cuesta Gardo?", "a_7": "20 $ CA, pagados una sola vez, más los impuestos de su región. No hay suscripción.", "q8": "¿Qué pasa al terminar la prueba?", "a_8": "Sus fichas siguen visibles y puede seguir exportando el archivo para el seguro. Para añadir o modificar equipos, basta con comprar Gardo.", "terms": "Condiciones de venta"}};
-const C = {"fr": ["\"enc\": {\"alg\": \"AES-GCM-256\", \"kdf\": \"PBKDF2-SHA256\"},", "\"equipements/eqmxtzys…\": {", "  \"_e\": \"xNxrOFt5wKpTT5M7.g/dLpXhElNzZ/…\"", "},", "\"equipements/eqmxtzyt…\": {", "  \"_e\": \"bkixdIVYQRmnvleN.9cDHdSh2tN4qg…\"", "},"], "en": ["\"enc\": {\"alg\": \"AES-GCM-256\", \"kdf\": \"PBKDF2-SHA256\"},", "\"equipements/eqmxtzzk…\": {", "  \"_e\": \"UHTLlc7U3JzFxqks.uC71fAk5c5F/U…\"", "},", "\"equipements/eqmxtzzk…\": {", "  \"_e\": \"OowpZiEb5gN5vTXl.4rR1bb8lWpzJ0…\"", "},"], "es": ["\"enc\": {\"alg\": \"AES-GCM-256\", \"kdf\": \"PBKDF2-SHA256\"},", "\"equipements/eqmxu038…\": {", "  \"_e\": \"vQcImGULOs+xXE1N.tO1v7tUpn3UOZ…\"", "},", "\"equipements/eqmxu038…\": {", "  \"_e\": \"sOnAXAJ+C3R/pUvQ.4CqiycXpjvsja…\"", "},"]};
-const XL = {fr: 'inventaire-assurances.xlsx', en: 'insurance-inventory.xlsx', es: 'inventario-seguro.xlsx'};
-const pick = () => {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q && T[q]) return q;
-  try { const s = localStorage.getItem('gardo-site-lang'); if (s && T[s]) return s; } catch (e) {}
-  const n = (navigator.language || 'fr').slice(0, 2).toLowerCase();
-  return T[n] ? n : 'fr';
-};
-const vid = document.getElementById('vid');
-function setLang(L){
-  document.documentElement.lang = L;
-  for (const e of document.querySelectorAll('[data-t]')) { const v = T[L][e.dataset.t]; if (v != null) e.textContent = v; }
-  for (const e of document.querySelectorAll('[data-img]')) e.src = 'img/' + L + '/' + e.dataset.img + '.webp';
-  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', b.dataset.l === L);
-  for (const a of document.querySelectorAll('.openapp')) a.href = 'app/?lang=' + L;
-  document.getElementById('privlink').href = 'app/confidentialite.html#' + L;
-  document.getElementById('guidelink').href = 'app/guide.html?lang=' + L;
-  document.getElementById('cipher').textContent = C[L].join('\n');
-  document.getElementById('xlname').textContent = XL[L];
-  const src = 'app/videos/gardo-' + L + '.mp4';
-  if (!vid.src.endsWith(src)) { vid.poster = 'img/' + L + '/phone.webp'; vid.src = src; vid.play().catch(() => {}); }
-  document.getElementById('termslink').href = 'conditions.html?lang=' + L;
-  try { localStorage.setItem('gardo-site-lang', L); } catch (e) {}
+const $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
+const T={
+en:{nav_a:'Buy',nav_q:'Questions',h1:'Try the software before you buy it',lead:'No sign-up. Each product works right here in the page, and you get it just below. First up is Gardo, the inventory of what you own.',g_hint:'Tap an object to photograph it',g_inv:'Your inventory',g_val:'documented value',g_num:'items',g_file:'Create the file for the insurer',g_buy:'Buy Gardo',g_try:'Start the free trial',g_soon:'Online payment opens soon. Until then, you can use Gardo for free with “Start the free trial”.',g_note:'Simplified demo with sample items and prices. Nothing is saved.',gr_t:'The real Gardo does all this, on all your devices',gr1t:'Photo, receipt and warranty',gr1:'Each item also keeps the serial number and the provider to call.',gr2t:'Ready for insurance',gr2:'An Excel file with the photos, prices and total.',gr3t:'Your data stays with you',gr3:'In your Google Drive or on your device, encrypted if you want.',gr_more:'See the full Gardo page',sr_more:'See the full Sloop page',s_t:'Sloop sends your files to GitHub in a few clicks',s_env:'Your shipment',s_ab:'on board',s_gh:'on GitHub',s_lead:'Load your files on board, write what you changed, send. And if a file disappears from your computer, Sloop goes and gets it back.',s_what:'What did you change?',s_send:'Save and push',s_req:'Windows, Mac and Linux, in French and English. Git must be installed on the computer.',s_all:'Other systems',s_warn:'On first launch, Windows or Mac may show a warning because the app is not signed. On Windows: “More info”, then “Run anyway”.',s_soon:'Online payment opens soon. Sloop will be on sale here as soon as it does.',s_note:'Simplified demo. No file on your computer is read or sent.',sr_t:'The real Sloop looks like your Windows folders',sr1t:'Single files or whole folders',sr1:'Add, rename and delete just as you do in Explorer.',sr2t:'Nothing gets deleted by accident',sr2:'A deletion always asks for your OK before it reaches GitHub.',sr3t:'Creates the repository too',sr3:'Sloop makes the GitHub repository for you, without visiting the site.',a_t:'From trial to purchase in three steps',a1t:'Try',a1:'Try both products here. At home, Gardo is free for 30 days, no credit card.',a2t:'Pay once',a2:'Lemon Squeezy handles the payment and taxes and sends your receipt. There is no subscription.',a3t:'Activate',a3:'Your Gardo key arrives by email. Paste it in Gardo, under Licence, and it follows your account. For Sloop, the email has the download link.',c1:'For',c1g:'Keeping track of what you own',c1s:'Putting your files on GitHub',c2:'Price',c2g:'one time, plus taxes',c3:'Devices',c3g:'Phone, tablet and computer',c3s:'Windows, Mac or Linux computer',c4:'Languages',c4g:'French, English, Spanish',c4s:'French, English',c5:'Get it',c5g:'Try Gardo',q_t:'Common questions',q1:'What happens when the Gardo trial ends?',r1:'Your items stay visible and you can still export the insurance file. Buying lets you keep adding and editing.',q2:'Where is my data kept?',r2:'With Gardo, in your Google Drive or only on your device. With Sloop, on your computer and in your own GitHub account.',q3:'Do my card numbers go through this site?',r3:'No. You enter them at Lemon Squeezy, the payment service. This site never sees them.',q4:'Can I use Gardo without a Google account?',r4:'Yes, with “Only on this device” mode. The Google account lets you find your inventory on several devices.',q5:'Do I need to know Git to use Sloop?',r5:'No. Git must be installed, but Sloop takes care of the commands. You also need a GitHub account, which is free.',f_c:'Terms of sale',f_p:'Gardo privacy',f_s:'Sloop privacy'},
+es:{nav_a:'Comprar',nav_q:'Preguntas',h1:'Pruebe el programa antes de comprarlo',lead:'Sin registro. Cada producto funciona aquí mismo, en la página, y se obtiene justo debajo. Empezamos con Gardo, el inventario de sus bienes.',g_hint:'Toque un objeto para fotografiarlo',g_inv:'Su inventario',g_val:'valor documentado',g_num:'objetos',g_file:'Crear el archivo para la aseguradora',g_buy:'Comprar Gardo',g_try:'Empezar la prueba gratuita',g_soon:'El pago en línea abrirá pronto. Mientras tanto, puede usar Gardo gratis con «Empezar la prueba gratuita».',g_note:'Demostración simplificada, con objetos y precios de ejemplo. No se guarda nada.',gr_t:'El verdadero Gardo hace todo esto, en todos sus dispositivos',gr1t:'Foto, factura y garantía',gr1:'Cada ficha guarda también el número de serie y el proveedor al que llamar.',gr2t:'Listo para el seguro',gr2:'Un archivo Excel con las fotos, los precios y el total.',gr3t:'Sus datos se quedan con usted',gr3:'En su Google Drive o en su dispositivo, cifrados si lo desea.',gr_more:'Ver la página completa de Gardo',sr_more:'Ver la página completa de Sloop',s_t:'Sloop envía sus archivos a GitHub en pocos clics',s_env:'Su envío',s_ab:'a bordo',s_gh:'en GitHub',s_lead:'Cargue sus archivos a bordo, escriba qué cambió y envíe. Y si un archivo desaparece de su computadora, Sloop lo recupera.',s_what:'¿Qué cambió?',s_send:'Guardar y enviar',s_req:'Windows, Mac y Linux, en francés y en inglés. Git debe estar instalado en la computadora.',s_all:'Otros sistemas',s_warn:'La primera vez, Windows o Mac puede mostrar un aviso porque la aplicación no está firmada. En Windows: «Más información» y luego «Ejecutar de todas formas».',s_soon:'El pago en línea abrirá pronto. Sloop estará a la venta aquí en cuanto abra.',s_note:'Demostración simplificada. No se lee ni se envía ningún archivo de su computadora.',sr_t:'El verdadero Sloop se parece a sus carpetas de Windows',sr1t:'Archivos sueltos o carpetas enteras',sr1:'Añada, renombre y elimine como en el Explorador.',sr2t:'Nada se elimina por accidente',sr2:'Una eliminación siempre pide su confirmación antes de llegar a GitHub.',sr3t:'También crea el repositorio',sr3:'Sloop crea el repositorio de GitHub por usted, sin pasar por el sitio.',a_t:'De la prueba a la compra en tres pasos',a1t:'Pruebe',a1:'Pruebe los dos productos aquí. En casa, Gardo es gratis durante 30 días, sin tarjeta de crédito.',a2t:'Pague una sola vez',a2:'Lemon Squeezy gestiona el pago y los impuestos y le envía el recibo. No hay suscripción.',a3t:'Active',a3:'Su clave de Gardo llega por correo. Péguela en Gardo, en Licencia, y sigue a su cuenta. Para Sloop, el correo incluye el enlace de descarga.',c1:'Para',c1g:'Llevar el control de lo que tiene',c1s:'Subir sus archivos a GitHub',c2:'Precio',c2g:'un solo pago, más impuestos',c3:'Dispositivos',c3g:'Teléfono, tableta y computadora',c3s:'Computadora Windows, Mac o Linux',c4:'Idiomas',c4g:'Francés, inglés, español',c4s:'Francés, inglés',c5:'Obtener',c5g:'Probar Gardo',q_t:'Preguntas frecuentes',q1:'¿Qué pasa al terminar la prueba de Gardo?',r1:'Sus fichas siguen visibles y puede seguir exportando el archivo para el seguro. La compra permite seguir añadiendo y modificando.',q2:'¿Dónde se guardan mis datos?',r2:'Con Gardo, en su Google Drive o solo en su dispositivo. Con Sloop, en su computadora y en su propia cuenta de GitHub.',q3:'¿Los datos de mi tarjeta pasan por este sitio?',r3:'No. Los introduce en Lemon Squeezy, el servicio de pago. Este sitio nunca los ve.',q4:'¿Puedo usar Gardo sin cuenta de Google?',r4:'Sí, con el modo «Solo en este dispositivo». La cuenta de Google sirve para encontrar su inventario en varios dispositivos.',q5:'¿Debo conocer Git para usar Sloop?',r5:'No. Git debe estar instalado, pero Sloop se ocupa de los comandos. También necesita una cuenta de GitHub, que es gratuita.',f_c:'Condiciones de venta',f_p:'Privacidad de Gardo',f_s:'Privacidad de Sloop'}};
+T.fr={};for(const e of all('[data-t]'))T.fr[e.dataset.t]=e.textContent;
+// phrases used by the demos
+const D={
+fr:{room:'Salon',start:'Une seule fois, plus taxes. 30 jours pour l’essayer, sans carte de crédit.',msg:(n,v)=>`${n} objet${n>1?'s':''} documenté${n>1?'s':''}, ${v} à montrer à l’assureur. Faites pareil chez vous.`,none:'Rien encore. Touchez la télé, le vélo ou la guitare dans la pièce.',back:'Retour à la pièce',cols:['Photo','Objet','Emplacement','Année','Prix'],total:'Total',xl:'inventaire-assurances.xlsx',war:'garantie',free:'gratuit',dl:'Télécharger pour ',buy:'Acheter Sloop',port:'Port',pc:'Mon ordinateur',mod:'Modifié',neu:'Nouveau',ok:'À jour',load:'Charger',un:'Retirer',del:'Supprimer',rec:'Récupérer',gone:'Absent de votre ordinateur',on:'À bord',msg0:'Ajoute la page contact',s0:'Touchez un fichier pour le charger à bord',s1:'En route vers GitHub…',s2:'Bien arrivé ! Supprimez un fichier de la liste pour voir comment il revient.',s3:'Disparu de votre ordinateur, mais GitHub en a une copie : récupérez-le.',s4:'Le fichier est de retour sur votre ordinateur.',s5:'Chargez d’abord au moins un fichier.',s6:'Écrivez d’abord ce que vous avez changé.',s7:'Prêt à partir : envoyez, ou chargez d’autres fichiers.',s8:'Le voilier rapporte votre fichier…',f:['accueil.html','tarifs.xlsx','photo-ete.png','contact.html','Dossier docs']},
+en:{room:'Living room',start:'One payment, plus taxes. 30 days to try it, no credit card.',msg:(n,v)=>`${n} item${n>1?'s':''} documented, ${v} to show the insurer. Do the same at home.`,none:'Nothing yet. Tap the TV, the bike or the guitar in the room.',back:'Back to the room',cols:['Photo','Item','Location','Year','Price'],total:'Total',xl:'insurance-inventory.xlsx',war:'warranty',free:'free',dl:'Download for ',buy:'Buy Sloop',port:'Harbour',pc:'My computer',mod:'Modified',neu:'New',ok:'Up to date',load:'Load',un:'Unload',del:'Delete',rec:'Recover',gone:'Missing from your computer',on:'On board',msg0:'Add the contact page',s0:'Tap a file to load it on board',s1:'On the way to GitHub…',s2:'Safely arrived! Delete a file from the list to see how it comes back.',s3:'Gone from your computer, but GitHub has a copy: recover it.',s4:'The file is back on your computer.',s5:'Load at least one file first.',s6:'First write what you changed.',s7:'Ready to sail: send now, or load more files.',s8:'The boat is bringing your file back…',f:['home.html','rates.xlsx','summer-photo.png','contact.html','docs folder']},
+es:{room:'Sala',start:'Un solo pago, más impuestos. 30 días para probarlo, sin tarjeta de crédito.',msg:(n,v)=>`${n} objeto${n>1?'s':''} documentado${n>1?'s':''}, ${v} para mostrar a la aseguradora. Haga lo mismo en su casa.`,none:'Nada todavía. Toque el televisor, la bicicleta o la guitarra.',back:'Volver a la sala',cols:['Foto','Objeto','Ubicación','Año','Precio'],total:'Total',xl:'inventario-seguro.xlsx',war:'garantía',free:'gratis',dl:'Descargar para ',buy:'Comprar Sloop',port:'Puerto',pc:'Mi computadora',mod:'Modificado',neu:'Nuevo',ok:'Al día',load:'Cargar',un:'Quitar',del:'Eliminar',rec:'Recuperar',gone:'Falta en su computadora',on:'A bordo',msg0:'Añade la página de contacto',s0:'Toque un archivo para cargarlo a bordo',s1:'Rumbo a GitHub…',s2:'¡Llegó bien! Elimine un archivo de la lista para ver cómo vuelve.',s3:'Ya no está en su computadora, pero GitHub tiene una copia: recupérelo.',s4:'El archivo volvió a su computadora.',s5:'Primero cargue al menos un archivo.',s6:'Primero escriba qué cambió.',s7:'Listo para zarpar: envíe o cargue más archivos.',s8:'El velero trae su archivo de vuelta…',f:['inicio.html','tarifas.xlsx','foto-verano.png','contacto.html','Carpeta docs']}};
+let L='fr';
+
+// ---------- Gardo: the room. Each object: art box (w,h), place (x,y), marker, facts
+const O=[
+{k:'tv',w:210,h:130,x:285,y:196,p:1099,a:2023,g:2027,n:['Téléviseur 55 po','55-inch TV','Televisor de 55"'],l:['Salon','Living room','Sala'],s:'<rect x="3" y="3" width="204" height="112" rx="6" fill="#0b1220"/><rect x="10" y="10" width="190" height="98" rx="2" fill="#2f7cc4"/><path d="M10 82l46-38 34 26 40-44 70 56v26H10z" fill="#1c4f86"/><circle cx="160" cy="34" r="11" fill="#ffe08a"/><path d="M70 115h70l10 13H60z" fill="#0b1220"/>'},
+{k:'gu',w:80,h:220,x:520,y:188,p:749,a:2021,n:['Guitare acoustique','Acoustic guitar','Guitarra acústica'],l:['Salon','Living room','Sala'],s:'<path d="M35 6h12l2 22H33z" fill="#4a2a17"/><path d="M36 28h10v90H36z" fill="#6b3f22"/><path d="M41 104c20 0 27 12 25 27-2 12 0 16 6 27 11 24-4 54-31 54S-1 182 10 158c6-11 8-15 6-27-2-15 5-27 25-27z" fill="#d98a3d"/><circle cx="41" cy="142" r="11" fill="#4a2a17"/><path d="M27 178h28v6H27z" fill="#4a2a17"/><path d="M38 30v148M41 30v148M44 30v148" stroke="#f6e3c5" stroke-width="1"/>'},
+{k:'ve',w:230,h:150,x:28,y:300,p:1250,a:2022,n:['Vélo hybride','Hybrid bike','Bicicleta híbrida'],l:['Garage','Garage','Garaje'],s:'<g fill="none" stroke="#dfe8f5" stroke-width="5"><circle cx="48" cy="100" r="42"/><circle cx="182" cy="100" r="42"/></g><g stroke="#8ea6c6" stroke-width="1.5"><path d="M48 58v84M6 100h84M182 58v84M140 100h84M18 70l60 60M78 70l-60 60M152 70l60 60M212 70l-60 60"/></g><path d="M48 100l34-58h72l-46 60H48M82 42l26 60M182 100L150 26" fill="none" stroke="#ff6b4a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 30h-16M80 40l-4-12M150 26l-12-4M150 26l18-8" stroke="#0b1220" stroke-width="8" stroke-linecap="round"/><circle cx="108" cy="102" r="10" fill="#0b1220"/>'},
+{k:'po',w:130,h:84,x:622,y:243,p:1499,a:2024,g:2027,n:['Ordinateur portable','Laptop','Computadora portátil'],l:['Bureau','Office','Oficina'],s:'<rect x="18" y="4" width="94" height="62" rx="5" fill="#c6d0dd"/><rect x="24" y="10" width="82" height="50" fill="#123462"/><path d="M32 22h42M32 32h58M32 42h30" stroke="#7fe0a8" stroke-width="4"/><path d="M4 68h122l-6 12H10z" fill="#eef2f7"/>'},
+{k:'ca',w:84,h:96,x:60,y:120,p:689,a:2023,g:2026,n:['Machine à espresso','Espresso machine','Cafetera espresso'],l:['Cuisine','Kitchen','Cocina'],s:'<path d="M8 6h68v26H8z" fill="#d8413a"/><path d="M8 32h20v50H8z" fill="#a82c27"/><path d="M4 82h76v12H4z" fill="#d8413a"/><path d="M44 32h20v10H44z" fill="#e8edf4"/><path d="M42 60h24v14q-2 8-12 8t-12-8z" fill="#fff"/><circle cx="60" cy="19" r="6" fill="#ffe08a"/><path d="M16 14h26v9H16z" fill="#7a1d19"/>'},
+{k:'pe',w:104,h:92,x:158,y:122,p:189,a:2024,g:2027,n:['Perceuse sans fil','Cordless drill','Taladro inalámbrico'],l:['Atelier','Workshop','Taller'],s:'<path d="M8 12h58l10 8v18l-10 6H8z" fill="#1799a5"/><path d="M76 22h12v14H76z" fill="#3b4656"/><path d="M88 27h14v4H88z" fill="#c6d0dd"/><path d="M20 44h24l5 28H26z" fill="#12727b"/><path d="M14 72h44v18H14z" fill="#28323f"/><path d="M44 46h8v10h-6z" fill="#ffcb3d"/>'}];
+const idx=()=>['fr','en','es'].indexOf(L), sel=new Set();
+const money=v=>new Intl.NumberFormat(L==='fr'?'fr-CA':L==='en'?'en-CA':'es-MX',{maximumFractionDigits:0}).format(v), cash=v=>L==='en'?'$'+money(v):money(v)+' $';
+const thumb=o=>`<svg class="th" viewBox="0 0 ${o.w} ${o.h}" aria-hidden="true">${o.s}</svg>`;
+$('room').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0d1f45"/><stop offset="1" stop-color="#e58a5a"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+<path d="M0 0h800v392H0z" fill="#1d4480"/><path d="M0 392h800v88H0z" fill="#7c4a2d"/><path d="M0 392h800v8H0z" fill="#e9eef6"/><path d="M0 428h800M0 458h800M120 400v28M430 400v28M690 400v28M260 428v30M570 428v30" stroke="#64391f" stroke-width="2"/>
+<rect x="610" y="44" width="156" height="150" fill="#e9eef6"/><rect x="618" y="52" width="140" height="134" fill="url(#sky)"/><path d="M618 160l34-26 26 18 34-34 46 40v28H618z" fill="#14294f"/><path d="M688 52v134M618 118h140" stroke="#e9eef6" stroke-width="6"/>
+<circle cx="392" cy="112" r="190" fill="url(#glow)"/><path d="M392 0v66" stroke="#0b1f3a" stroke-width="4"/><path d="M356 98q4-34 36-34t36 34z" fill="#ffcb3d"/><circle cx="392" cy="100" r="9" fill="#fff6dc"/>
+<path d="M44 216h232v12H44z" fill="#c98f58"/><path d="M70 228v18M250 228v18" stroke="#8c5a30" stroke-width="7"/>
+<path d="M262 326h252v62H262z" fill="#b97a46"/><path d="M270 334h114v46H270zM392 334h114v46H392z" fill="#a0653a"/><path d="M372 352v12M404 352v12" stroke="#ffe08a" stroke-width="5"/><path d="M276 388v14M500 388v14" stroke="#5e3820" stroke-width="9"/>
+<path d="M604 327h176v13H604z" fill="#e9eef6"/><path d="M618 340v72M766 340v72" stroke="#c6d0dd" stroke-width="9"/>
+<ellipse cx="392" cy="440" rx="150" ry="24" fill="#2f66b8"/><ellipse cx="392" cy="440" rx="122" ry="17" fill="none" stroke="#9cc9ff" stroke-width="3"/>`+
+O.map((o,i)=>`<g class="obj" data-i="${i}" role="button" tabindex="0" aria-pressed="false"><svg x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" viewBox="0 0 ${o.w} ${o.h}"><rect width="${o.w}" height="${o.h}" fill="transparent"/>${o.s}</svg><g class="mk" transform="translate(${o.x+o.w-(o.k==='gu'?8:14)} ${o.y+(o.k==='gu'?70:6)})"><circle r="17"/><path class="a" d="M-7 0H7M0-7V7"/><path class="c" d="M-7 1l5 5 9-11"/></g></g>`).join('');
+function gardo(){
+  const j=idx(), list=O.filter((o,i)=>sel.has(i)), v=list.reduce((s,o)=>s+o.p,0), d=D[L];
+  for(const g of all('#room .obj')){const i=+g.dataset.i;g.classList.toggle('on',sel.has(i));g.setAttribute('aria-pressed',sel.has(i));g.setAttribute('aria-label',O[i].n[j]);}
+  $('room').setAttribute('aria-label',d.room);$('gt').textContent=cash(v);$('gn').textContent=list.length;$('gx').disabled=!list.length;
+  $('gl').innerHTML=list.length?[...sel].reverse().map(i=>{const o=O[i];return `<li>${thumb(o)}<div><b>${o.n[j]}</b><small>${o.l[j]}, ${o.a}${o.g?`, ${d.war} ${o.g}`:''}</small></div><span>${cash(o.p)}</span></li>`}).join(''):`<li class="none">${d.none}</li>`;
+  $('gmsg').textContent=list.length?d.msg(list.length,cash(v)):d.start;
+  if(!list.length)$('xls').hidden=true;
+  $('xls').innerHTML=`<div><span>${d.xl}</span><button type="button" id="xb">${d.back}</button></div><table><thead><tr>${d.cols.map((c,i)=>`<th scope="col" class="${i===3?'y':i===4?'n':''}">${c}</th>`).join('')}</tr></thead><tbody>${list.map(o=>`<tr><td>${thumb(o)}</td><td>${o.n[j]}</td><td>${o.l[j]}</td><td class="y">${o.a}</td><td class="n">${cash(o.p)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">${d.total}</td><td></td><td class="y"></td><td class="n">${cash(v)}</td></tr></tfoot></table>`;
 }
-for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.l));
-document.getElementById('snd').addEventListener('click', () => {
-  vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); }
-  document.getElementById('snd').style.opacity = vid.muted ? 1 : .55;
+const tap=g=>{const i=+g.dataset.i;if(sel.has(i))sel.delete(i);else{sel.add(i);const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}gardo();};
+$('room').addEventListener('click',e=>{const g=e.target.closest('.obj');if(g)tap(g);});
+$('room').addEventListener('keydown',e=>{const g=e.target.closest('.obj');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(g);}});
+$('gx').addEventListener('click',()=>{$('xls').hidden=false;$('xb').focus({preventScroll:true});if(innerWidth<961)$('hint').scrollIntoView({block:'start'});});
+$('xls').addEventListener('click',e=>{if(e.target.id==='xb'){$('xls').hidden=true;$('gx').focus({preventScroll:true});}});
+
+// ---------- Sloop: the harbour. Each file: quay place, state (mod, neu, ok), on board, on the computer, on GitHub
+const page=(c,x)=>`<path d="M4 2h36l16 16v54H4z" fill="#fff"/><path d="M40 2v16h16z" fill="#b7c4dc"/><path d="M4 56h52v16H4z" fill="${c}"/>${x}`;
+const A=[page('#2f7cf6','<path d="M22 28l-8 8 8 8M38 28l8 8-8 8" fill="none" stroke="#2f7cf6" stroke-width="4"/>'),
+page('#16794a','<path d="M13 26h34v22H13zM13 37h34M25 26v22M36 26v22" fill="none" stroke="#16794a" stroke-width="3"/>'),
+page('#ff6b4a','<path d="M12 48l12-16 8 9 6-6 10 13z" fill="#ff6b4a"/><circle cx="42" cy="28" r="4" fill="#ffcb3d"/>'),
+page('#1799a5','<path d="M13 28h34v20H13zM13 29l17 11 17-11" fill="none" stroke="#1799a5" stroke-width="3"/>'),
+'<path d="M2 16q0-5 5-5h16l6 7h24q5 0 5 5v44q0 5-5 5H7q-5 0-5-5z" fill="#e3a21a"/><path d="M2 30h56v37q0 5-5 5H7q-5 0-5-5z" fill="#ffcb3d"/>'];
+const Q=[[22,170],[92,170],[162,170],[40,296],[128,296]];
+let F=[{st:'mod',gh:1},{st:'ok',gh:1},{st:'neu'},{st:'neu'},{st:'neu'}].map(f=>({loc:1,on:0,...f})), say='s0', busy=false, typed=false, cargo=null;
+const waves=(y,h,c)=>{let d=`M-60 520V${y}`;for(let x=-60;x<860;x+=40)d+=`q10 ${-h} 20 0t20 0`;return `<path d="${d}V520z" fill="${c}"/>`};
+const small=(i,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${A[i]}</g>`;
+$('port').innerHTML=`<defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#0d1f45"/><stop offset=".6" stop-color="#1d56a6"/><stop offset="1" stop-color="#e58a5a"/></linearGradient><linearGradient id="ray"><stop stop-color="#ffe08a" stop-opacity="0"/><stop offset="1" stop-color="#ffe08a"/></linearGradient><radialGradient id="lamp"><stop stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+<path d="M0 0h800v380H0z" fill="url(#dusk)"/><g fill="#fff" opacity=".8"><circle cx="330" cy="92" r="2"/><circle cx="420" cy="54" r="2.500"/><circle cx="520" cy="112" r="2"/><circle cx="600" cy="48" r="2"/><circle cx="470" cy="150" r="1.500"/><circle cx="380" cy="136" r="1.500"/></g>
+<path d="M250 372l90-62 60 38 70-52 90 76z" fill="#14294f"/>
+<g id="beam"><path d="M741 158L340 92v100z" fill="url(#ray)" opacity=".7"/><circle cx="741" cy="158" r="70" fill="url(#lamp)"/></g>
+${waves(362,9,'#3f86d8')}
+<path d="M566 400q10-34 60-38h174v90H590q-24-12-24-52z" fill="#7c4a2d"/><path d="M572 376q20-16 54-18h174v14H626q-34 0-54 4z" fill="#c98f58"/>
+<path d="M716 358l9-176h32l9 176z" fill="#fff"/><path d="M722.500 232h37l2.200 42h-41.400zM718.500 316h45l2 42h-49.500z" fill="#d8413a"/><path d="M718 176h46v9h-46z" fill="#0b1f3a"/><path d="M727 142h28v34h-28z" fill="#ffe08a"/><path d="M722 142q19-26 38 0z" fill="#0b1f3a"/>
+<path d="M582 256h122v102H582z" fill="#0b1f3a"/><path d="M574 258l69-34 69 34z" fill="#1f5ad6"/><path d="M588 306h110" stroke="#47638a" stroke-width="3"/><text x="643" y="251" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Inter,sans-serif">GitHub</text><g id="depot"></g>
+<path d="M12 112h222v260H12z" fill="#5e3820"/><path d="M0 114L123 62l123 52z" fill="#ffcb3d"/><path d="M12 247h222v11H12z" fill="#c98f58"/><path d="M0 372h252v20H0z" fill="#c98f58"/><path d="M22 392h16v128H22zM112 392h16v128h-16zM214 392h16v128h-16z" fill="#64391f"/><text id="pcname" x="123" y="142" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Inter,sans-serif"></text>
+${Q.map(([x,y],i)=>`<g class="obj" data-f="${i}" role="button" tabindex="0"><svg x="${x}" y="${y}" width="60" height="76" viewBox="0 0 60 76"><rect width="60" height="76" fill="transparent"/><g class="doc">${A[i]}</g></svg><g class="mk" transform="translate(${x+54} ${y+8})"><circle r="15"/><path class="a" d="M-6 0H6M0-6V6"/><path class="c" d="M-6 1l4 4 8-10"/></g></g>`).join('')}
+<g id="ship"><g id="bob"><g transform="translate(236 216) scale(2.450)"><path d="M6.400 37.300a2.500 2.500 0 0 1 2.500-2.500h12.600l3.800 4H48L58 39.200L54 55H8.500z" fill="#e3a21a"/><g transform="translate(0 -.5) scale(.83)"><path d="M20.500 9.500C28 3.500 38 2.800 46 6.500L57.500 18C63.500 27.500 61.500 35.500 52.500 41.200C43 33.200 31 34 20.500 42.300C29 31.500 29 20.500 20.500 9.500z" fill="#fff"/><path d="M20.500 9.500C29 20.500 29 31.500 20.500 42.300C23.200 40.200 26 38.600 28.900 37.500C34.500 27 33 15 26.300 5.900C24.300 6.800 22.300 8 20.500 9.500z" fill="#dbe3f1"/><path d="M46 6.500C44.500 13 48.500 18.800 57.500 18z" fill="#b7c4dc"/><g fill="none" stroke="#0a2a5c" stroke-width="2.700" stroke-linecap="round"><path d="M34.800 17.600C38 15.700 41.500 14.900 46.500 15.500"/><path d="M35.300 24.800C42 21.500 49 21.400 55 24"/><path d="M34.800 32C41.500 28.500 48.500 28.400 54.500 31"/></g></g><path d="M35 2.700V50" fill="none" stroke="#b0701f" stroke-width="2.200" stroke-linecap="round"/><g id="cargo"></g><path d="M6 42.600C22 44.100 41 43.500 58.300 38.900a1.600 1.600 0 0 1 2 1.500C60.600 47.500 58.500 53.500 53 57.800H7.100L4.400 44.500a1.600 1.600 0 0 1 1.600-1.900z" fill="#ffcb3d"/></g></g></g>
+${waves(392,8,'#1d56a6')}${waves(432,7,'#0f3f86')}`;
+function sloop(){
+  const d=D[L], n=F.filter(f=>f.on).length;
+  for(const g of $('port').querySelectorAll('.obj')){const i=+g.dataset.f,f=F[i],free=f.loc&&f.st!=='ok';
+    g.classList.toggle('on',!!f.on||f.st==='ok');g.classList.toggle('out',!f.loc||!!f.on);g.classList.toggle('dead',!free);g.querySelector('.mk').style.display=f.loc?'':'none';
+    g.setAttribute('aria-label',d.f[i]+', '+(f.loc?f.on?d.on:d[f.st]:d.gone));g.setAttribute('aria-disabled',!free);}
+  $('port').setAttribute('aria-label',d.port);$('pcname').textContent=d.pc;
+  const c=cargo??F.flatMap((f,i)=>f.on?[i]:[]);$('cargo').innerHTML=c.map((i,k)=>small(i,8+k*9.500,28.5,.2)).join('');
+  $('depot').innerHTML=F.map((f,i)=>f.gh?small(i,i<3?592+i*36:606+(i-3)*44,i<3?266:314,i<3?.5:.52):'').join('');
+  $('sa').textContent=n;$('sh').textContent=F.filter(f=>f.gh).length;
+  $('sl').innerHTML=F.map((f,i)=>{const [k,c]=!f.loc?['rec','r']:f.st==='ok'?['del','']:f.on?['un','']:['load',''];
+    return `<li><svg class="th" viewBox="0 0 60 76" aria-hidden="true">${A[i]}</svg><div><b>${d.f[i]}</b><small>${f.loc?f.on?d.on:d[f.st]:d.gone}</small></div><button type="button" class="mini ${c}" data-k="${k}" data-i="${i}" aria-label="${d[k]} ${d.f[i]}" ${busy?'disabled':''}>${d[k]}</button></li>`}).join('');
+  $('say').textContent=d[say];$('sgo').disabled=busy;if(!typed)$('smsg').value=d.msg0;
+}
+const slow=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?150:1850;
+function act(k,i){
+  if(busy)return;const f=F[i];
+  if(k==='load'||k==='un'){f.on=k==='load'?1:0;say=F.some(x=>x.on)?'s7':'s0';sloop();}
+  if(k==='del'){f.loc=0;say='s3';sloop();}
+  if(k==='rec'){busy=true;say='s8';cargo=[];sloop();const b=$('ship');b.classList.add('go');
+    setTimeout(()=>{cargo=[i];sloop();b.classList.remove('go');setTimeout(()=>{f.loc=1;cargo=null;busy=false;say='s4';sloop();},slow());},slow());}
+}
+const pickFile=g=>{const i=+g.dataset.f,f=F[i];if(f.loc&&f.st!=='ok')act(f.on?'un':'load',i);};
+$('port').addEventListener('click',e=>{const g=e.target.closest('.obj');if(g)pickFile(g);});
+$('port').addEventListener('keydown',e=>{const g=e.target.closest('.obj');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickFile(g);}});
+$('sl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {k,i}=b.dataset;act(k,+i);if(k==='rec')show();else $('sl').querySelector(`[data-i="${i}"]`).focus({preventScroll:true});});
+$('smsg').addEventListener('input',()=>{typed=true;});
+const show=()=>{const y=$('say').parentNode.getBoundingClientRect().top;if(y<60)scrollBy({top:y-84});};
+$('sgo').addEventListener('click',()=>{
+  const out=F.flatMap((f,i)=>f.on?[i]:[]), m=$('smsg').value.trim();
+  if(!out.length||!m){say=out.length?'s6':'s5';sloop();show();if(out.length)$('smsg').focus({preventScroll:true});return;}
+  busy=true;say='s1';cargo=out;sloop();show();const b=$('ship');b.classList.add('go');
+  setTimeout(()=>{for(const i of out)Object.assign(F[i],{st:'ok',on:0,gh:1});cargo=[];sloop();b.classList.remove('go');setTimeout(()=>{cargo=null;busy=false;say='s2';sloop();},slow());},slow());
 });
-for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => {
-  for (const x of document.querySelectorAll('.tabs button')) x.setAttribute('aria-selected', x === b);
-  for (const p of document.querySelectorAll('[data-pane]')) p.hidden = p.dataset.pane !== b.dataset.tab;
-});
-// open the tab that matches this device
-const ua = navigator.userAgent;
-const dev = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'i' : /Android/.test(ua) ? 'a' : 'c';
-document.querySelector(`.tabs button[data-tab="${dev}"]`).click();
-const CFG = window.INVENTAIRE_CONFIG || {};
-if (CFG.prix) document.getElementById('price').textContent = CFG.prix;
-for (const a of document.querySelectorAll('.buylink')) { if (CFG.achatUrl) a.href = CFG.achatUrl; else { a.removeAttribute('target'); a.href = '#prix'; } }
+
+// ---------- Prices, payment and downloads
+const G=window.INVENTAIRE_CONFIG||{}, B=window.BOUTIQUE||{}, S=B.sloop||{}, web=u=>/^https:\/\//.test(u||'')?u:'';
+const ua=navigator.userAgent, os=/Android|iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':/Linux/.test(ua)?'Linux':'';
+$('gbuy').addEventListener('click',()=>{const u=web(G.achatUrl);if(!u)$('gsoon').hidden=false;});
+if(web(G.achatUrl)){const a=document.createElement('a');a.className='btn s';a.id='gbuy';a.dataset.t='g_buy';a.href=G.achatUrl;a.target='_blank';a.rel='noopener';$('gbuy').replaceWith(a);}
+if(B.nom)for(const e of all('[data-nom]'))e.textContent=B.nom;
+if(B.courriel){$('fm').hidden=false;$('fm').href='mailto:'+B.courriel;$('fm').textContent=B.courriel;}
+for(const i of['sget','cget'])$(i).addEventListener('click',()=>{if(S.prix>0&&!web(S.achatUrl))$('ssoon').hidden=false;});
+function offers(){
+  const d=D[L], u=web(S.achatUrl), R='https://github.com/Bouly47/sloop/releases/';
+  const paid=S.prix>0, gp=prixBoutique((B.gardo||{}).prix||19.99,L), price=paid?prixBoutique(S.prix,L):d.free;
+  $('gprix').textContent=gp;$('cg').textContent=gp;$('sprix').textContent=price;$('cs').textContent=price[0].toUpperCase()+price.slice(1);$('csx').hidden=!paid;
+  const href=paid?(u||'#sloop'):(os==='Windows'?R+'latest/download/Sloop-Windows.exe':os==='Linux'?R+'latest/download/Sloop-Linux.tar.gz':R+'latest');
+  for(const i of['sget','cget']){$(i).href=href;$(i).textContent=paid?d.buy:d.dl+(os||'Windows, Mac, Linux');}
+  $('sall').hidden=paid;
+}
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  for(const e of all('[data-t]'))e.textContent=T[l][e.dataset.t]??T.fr[e.dataset.t];
+  for(const b of all('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);
+  for(const a of all('.openapp'))a.href='app/?lang='+l;
+  $('gshot').src=`img/${l}/desktop.webp`;$('vid').poster=`img/${l}/phone.webp`;$('vid').src=`app/videos/gardo-${l}.mp4`;$('sshot').src=`img/sloop/fichiers-${l==='fr'?'fr':'en'}.webp`;
+  for(const a of all('.pg'))a.href='gardo.html?lang='+l;for(const a of all('.ps'))a.href='sloop.html?lang='+l;$('fs').href='sloop-confidentialite.html?lang='+l;
+  $('fc').href='conditions.html?lang='+l;$('fp').href='app/confidentialite.html#'+l;
+  gardo();sloop();offers();try{localStorage.setItem('gardo-site-lang',l);}catch(e){}
+}
+for(const b of all('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+const pick=()=>{const q=new URLSearchParams(location.search).get('lang');if(T[q])return q;try{const s=localStorage.getItem('gardo-site-lang');if(T[s])return s;}catch(e){}const n=(navigator.language||'fr').slice(0,2);return T[n]?n:'fr';};
 setLang(pick());
 }
 </script>
