@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sloop, par Nordily</title>
+<meta name="claude:search" content="Sloop's product page: a desktop app that sends files to GitHub without command lines, with a video, features, screenshots, security, price, install steps for Windows, Mac and Linux and questions, in French, English and Spanish. Navy page with a yellow sailing boat.">
+<meta name="description" content="Sloop : enregistrez et envoyez vos fichiers sur GitHub en quelques clics, sous Windows, Mac et Linux.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="img/sloop/icone.png">
+<script src="boutique.js"></script>
+<link rel="apple-touch-icon" href="img/sloop/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0b1f3a;--navy2:#123462;--blue:#1f5ad6;--sky:#9cc9ff;--green:#16794a;--mint:#7fe0a8;--bg:#f3f6fa;--panel:#fff;--ink:#0f1f33;--muted:#55657a;--line:#e1e7ef;--soft:#eaf1fd;--softink:#1d4fb8;--okb:#e9f8ef;--okk:#16794a;--num:#0b1f3a;--sh:0 1px 2px rgba(15,31,51,.05),0 10px 30px rgba(15,31,51,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--soft:#13305a;--softink:#a9c8ff;--okb:#0f3324;--okk:#7fe0a8;--num:#fff;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3)}}
+:root[data-theme=dark]{--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--soft:#13305a;--softink:#a9c8ff;--okb:#0f3324;--okk:#7fe0a8;--num:#fff;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.p{background:linear-gradient(180deg,#2a66e3,#1d52c7);color:#fff;box-shadow:0 8px 24px rgba(31,90,214,.35)}
+.btn.p:hover{background:linear-gradient(180deg,#245bd0,#1846ae)}
+.btn.s{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn.s:hover{background:rgba(255,255,255,.16)}
+:focus-visible{outline:3px solid #7fb2ff;outline-offset:2px}
+.k{color:var(--blue);font-weight:700;font-size:15px;margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}
+.logo img{width:34px;height:34px;border-radius:10px}
+.top nav{display:flex;gap:4px;margin-inline-start:auto}
+.top nav a{text-decoration:none;color:#c9d8ea;font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px}
+.top nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:#c9d8ea;font:600 14px Inter,system-ui,sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.top .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:900px){.top nav{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:520px){.top .btn{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="img/sloop/icone.png" alt="">Sloop</a>
+  <nav><a href="index.html" data-t="nav_all">Tous les logiciels</a><a href="#fonctions" data-t="nav_f">Fonctions</a><a href="#securite" data-t="nav_s">Sécurité</a><a href="#prix" data-t="nav_p">Prix</a><a href="#installer" data-t="nav_i">Installer</a><a href="#questions" data-t="nav_q">Questions</a></nav>
+  <div class="lang" role="group" aria-label="Langue / Language / Idioma"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+  <a class="btn p" href="#prix" data-cart="sloop" data-t="cta">Acheter Sloop</a>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(900px 500px at 85% 10%,#1d4a8a 0%,rgba(29,74,138,0) 60%),linear-gradient(160deg,var(--navy) 0%,#0e2a4f 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:56px 64px}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+.hero .lead{font-size:19px;color:#c9d8ea;max-width:56ch;margin:20px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.trust li{display:flex;gap:10px;align-items:center;font-weight:600;color:#e3edf8}
+.trust svg{width:22px;height:22px;flex:none;color:#fff;background:var(--green);border-radius:50%;padding:4px}
+.phone{justify-self:center;position:relative;width:min(330px,80vw);aspect-ratio:9/17;border-radius:44px;background:#05101f;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 2px #23426b inset}
+.phone video,.phone img{width:100%;height:100%;object-fit:contain;border-radius:34px;display:block;background:#0b1f3a}
+.phone::before{content:"";position:absolute;top:18px;left:50%;translate:-50% 0;width:90px;height:22px;border-radius:12px;background:#05101f;z-index:2}
+.snd{position:absolute;right:-8px;bottom:26px;z-index:3;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(11,31,58,.85);color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.snd svg{width:18px;height:18px}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.lap{position:relative;border:12px solid #05101f;border-bottom-width:20px;border-radius:20px;background:#05101f;box-shadow:0 40px 80px rgba(0,0,0,.5);margin-bottom:22px}
+.lap::after{content:"";position:absolute;left:-7%;right:-7%;bottom:-34px;height:14px;background:#c6d0dd;border-radius:3px 3px 14px 14px}
+.lap video{display:block;width:100%;aspect-ratio:16/10;border-radius:8px}
+.lap .snd{right:12px;bottom:12px}
+@media(max-width:860px){.lap{margin-inline:6%}.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px 48px}.phone{width:min(300px,78vw)}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 data-t="h1">Vos fichiers sur GitHub, en quelques clics.</h1>
+    <p class="lead" data-t="lead">Sloop montre vos projets comme des dossiers Windows. Vous choisissez vos fichiers, vous dites ce que vous avez changé, et un bouton les enregistre et les envoie. Un fichier disparu se retrouve aussi facilement.</p>
+    <div class="ctas"><a class="btn p" href="#prix" data-cart="sloop" data-t="cta">Acheter Sloop</a><a class="btn s demo" href="index.html#sloop" data-t="open">Essayer la démonstration</a></div>
+    <ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t1">Aucun serveur entre vous et GitHub</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t2">Rien ne se supprime sans votre accord</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="t3">Windows, Mac et Linux</span></li></ul>
+  </div>
+  <div class="lap"><video id="vid" muted autoplay loop playsinline preload="metadata" poster="img/sloop/fichiers-fr.webp" src="videos/sloop-fr.mp4"></video>
+    <button type="button" class="snd" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span data-t="sound">Activer le son</span></button></div>
+</div></section>
+
+<style>
+.band{background:var(--panel);border-bottom:1px solid var(--line)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:22px}
+.band div{display:grid;gap:2px}
+.band b{font-size:30px;font-weight:800;color:var(--num);font-variant-numeric:tabular-nums}
+.band span{color:var(--muted);font-size:15px}
+@media(max-width:760px){.band .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+  <div><b data-t="b1n">0</b><span data-t="b1">ligne de commande à taper au quotidien</span></div><div><b data-t="b2n">3</b><span data-t="b2">systèmes : Windows, Mac et Linux</span></div>
+  <div><b data-t="b3n">2</b><span data-t="b3">langues : français et anglais</span></div><div><b data-t="b4n">1</b><span data-t="b4">bouton pour tout synchroniser</span></div>
+</div></section>
+
+<style>
+.sec{padding-block:72px}
+.sec h2{font-size:clamp(30px,4vw,44px);font-weight:800;max-width:24ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.feat h3{font-size:20px;margin:14px 0 6px}
+.feat p{margin:0;color:var(--muted);font-size:16px}
+.fi{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--softink)}
+.fi svg{width:24px;height:24px}
+.feat:last-child .fi{background:var(--okb);color:var(--okk)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="fonctions"><div class="wrap">
+  <h2 data-t="f_h">Tout ce qu’il faut pour vos dépôts, dans une seule fenêtre</h2>
+  <div class="grid"><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 3h10v10H3z"/></svg></span><h3 data-t="f1t">Comme l’Explorateur</h3><p data-t="f1">Dossiers, icônes, recherche, renommer, supprimer : vous connaissez déjà.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><h3 data-t="f2t">Envoyer en un bouton</h3><p data-t="f2">Cochez des fichiers seuls ou des dossiers entiers, écrivez un mot, envoyez.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M5 10a8 8 0 1 1-1 5"/></svg></span><h3 data-t="f3t">Récupérer un fichier disparu</h3><p data-t="f3">Git garde une copie des fichiers déjà enregistrés. Sloop les liste et vous les rend.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 3h10v10H3z"/><path d="M12 11.500v5M9.500 14h5"/></svg></span><h3 data-t="f4t">Créer un dépôt</h3><p data-t="f4">Sur votre ordinateur et sur GitHub en même temps, privé ou public.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 0 0-14-2L4 8M4 4v4h4M4 16a8 8 0 0 0 14 2l2-2M20 20v-4h-4"/></svg></span><h3 data-t="f5t">Synchroniser</h3><p data-t="f5">Au démarrage ou quand vous voulez : tous vos dépôts reçoivent la dernière version.</p></article><article class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><path d="M7 7.500h.01M3 14h9M3 18h7M14 17l3 3 5-6"/></svg></span><h3 data-t="f6t">Vérifier le serveur</h3><p data-t="f6">Un doute ? Sloop compare avec GitHub et vous dit si tout y est.</p></article></div>
+</div></section>
+
+<style>
+.show{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:center;padding-block:40px}
+.show.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.show.rev .txt{order:2}
+.show h3{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.show p{color:var(--muted);font-size:18px;margin:12px 0 0;max-width:46ch}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:var(--panel)}
+.shot img{display:block;width:100%;height:auto}
+.stack{position:relative;padding-bottom:40px}
+.stack .shot:first-child{width:92%}
+.stack .shot.over{position:absolute;right:0;bottom:0;width:78%;border:3px solid var(--blue)}
+.xl{overflow-x:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--sh);background:#fff}
+.xl .bar{background:#107c41;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:10px 14px;position:sticky;left:0}
+.xl img{display:block;height:300px;width:auto;max-width:none}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:860px){.show,.show.rev{grid-template-columns:minmax(0,1fr);gap:22px}.show.rev .txt{order:0}}
+</style>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="show"><div class="txt"><p class="k" data-t="s1k">Vos fichiers</p><h3 data-t="s1t">Vos projets, rangés comme vos dossiers</h3><p data-t="s1">Chaque fichier indique s’il est à jour ou modifié. Vous savez d’un coup d’œil ce qu’il reste à envoyer.</p></div>
+    <div><div class="shot"><img data-img="fichiers" src="img/sloop/fichiers-fr.webp" alt="" width="1540" height="952" loading="lazy"></div><p class="note" data-t="sample">Captures réelles de Sloop, avec un projet d’exemple.</p></div></div>
+  <div class="show rev"><div class="txt"><p class="k" data-t="s2k">Récupération</p><h3 data-t="s2t">Un fichier a disparu ? Il revient.</h3><p data-t="s2">L’historique garde chaque version enregistrée. Sloop retrouve les fichiers supprimés, avec la date et la raison, et les remet en place.</p></div>
+    <div class="stack"><div class="shot"><img data-img="historique" src="img/sloop/historique-fr.webp" alt="" width="1540" height="952" loading="lazy"></div><div class="shot over"><img data-img="recuperer" src="img/sloop/recuperer-fr.webp" alt="" width="1020" height="396" loading="lazy"></div></div></div>
+  <div class="show"><div class="txt"><p class="k" data-t="s3k">Envoi</p><h3 data-t="s3t">Voyez ce qui part avant de l’envoyer</h3><p data-t="s3">À gauche, les fichiers changés. À droite, ce qui a changé dans chacun. En bas, votre mot et le bouton.</p></div>
+    <div class="shot"><img data-img="changements" src="img/sloop/changements-fr.webp" alt="" width="1540" height="952" loading="lazy"></div></div>
+</div></section>
+
+<style>
+.dark{background:linear-gradient(160deg,var(--navy),#0e2a4f);color:#fff}
+.dark .k{color:var(--mint)}
+.secg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.secg ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.secg li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;color:#d7e4f2}
+.secg li svg{width:30px;height:30px;color:var(--mint)}
+.secg li.warn{color:#fff;font-weight:600}
+.secg li.warn svg{color:#ffcf70}
+.vs{display:grid;gap:14px}
+.vs .lbl{font-weight:700;font-size:15px;color:var(--sky);margin:0 0 6px}
+.vs .lbl.g{color:var(--mint)}
+.vs .shot{border-color:rgba(255,255,255,.15)}
+.code{background:#060f1d;border:2px solid #22c55e;border-radius:16px;padding:16px 18px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#86efac;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+@media(max-width:860px){.secg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.code{font-size:12px;padding:14px}}
+</style>
+<section class="sec dark" id="securite"><div class="wrap secg">
+  <div><p class="k" data-t="sec_k">Sécurité</p><h2 data-t="sec_t">Vos fichiers vont chez vous, et nulle part ailleurs</h2>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="sec_1">Sloop n’a aucun serveur. Vos fichiers passent directement de votre ordinateur à votre propre compte GitHub.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="sec_2">Vous vous connectez par GitHub. Sloop utilise la connexion gardée par Git et n’enregistre jamais votre mot de passe ni votre jeton d’accès.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span data-t="sec_3">L’interface s’ouvre dans votre navigateur, mais elle n’est accessible que depuis votre ordinateur.</span></li>
+    <li class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span data-t="sec_4">Important : seuls les fichiers déjà enregistrés avec Git peuvent être récupérés. Enregistrez souvent.</span></li></ul></div>
+  <div class="vs"><div><p class="lbl" data-t="sec_you">Ce que vous faites : un clic</p><div class="shot"><img data-img="complet" src="img/sloop/complet-fr.webp" alt="" width="1540" height="952" loading="lazy"></div></div>
+    <div><p class="lbl g" data-t="sec_g">L’équivalent en lignes de commande</p><pre class="code" id="cipher"></pre></div></div>
+</div></section>
+
+<style>
+.pricing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:34px;max-width:900px}
+.plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px}
+.plan.main{border:2px solid var(--blue);box-shadow:0 20px 50px rgba(31,90,214,.18)}
+.plan h3{font-size:20px}
+.plan .amt{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .amt small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;display:block;margin-top:8px;line-height:1.4}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1;align-content:start}
+.plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.plan li svg{width:20px;height:20px;color:var(--okk)}
+.plan .btn{width:100%}
+.plan .btn.o{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.plan .btn.o:hover{background:var(--bg)}
+.pop{position:absolute;top:-13px;right:20px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.steps3 div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.steps3 b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-size:18px;margin-bottom:12px}
+.steps3 h3{font-size:19px;margin:0 0 6px}.steps3 p{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:760px){.pricing,.steps3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="prix"><div class="wrap">
+  <p class="k" data-t="p_k">Prix</p><h2 data-t="p_t">Essayez la démonstration. Payez une seule fois.</h2>
+  <p style="color:var(--muted);font-size:18px;max-width:60ch;margin:14px 0 0" data-t="p_lead">La démonstration se fait dans la page, sans rien installer. Si Sloop vous convient, un seul paiement suffit.</p>
+  <div class="pricing">
+    <div class="plan"><h3 data-t="p_trial">Démonstration</h3><div class="amt"><span data-t="p_trial_n">Gratuite</span></div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_tr1">Envoi et récupération de fichiers d’exemple</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_tr2">Rien à installer, aucune inscription</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_tr3">Aucun de vos fichiers n’est lu</span></li></ul><a class="btn o demo" href="index.html#sloop" data-t="p_trial_b">Essayer la démonstration</a></div>
+    <div class="plan main"><span class="pop" data-t="p_pop">Paiement unique</span><h3 data-t="p_full">Sloop complet</h3><div class="amt"><span id="price">4,99 $ CA</span><small data-t="p_once">une seule fois, taxes en sus selon votre région</small></div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_f1">Dépôts illimités</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_f2">Versions Windows, Mac et Linux</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_f3">En français et en anglais</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span data-t="p_f4">Paiement sécurisé par Polar</span></li></ul><a class="btn p buylink" data-cart="sloop" href="#prix" data-t="p_buy">Acheter maintenant</a><p id="soon" role="status" hidden data-t="soon" style="margin:0;color:var(--muted);font-size:15px">Le paiement en ligne ouvre bientôt. D’ici là, essayez la démonstration.</p></div>
+  </div>
+  <h3 style="font-size:clamp(24px,3vw,32px);margin-top:56px" data-t="m_t">Obtenir Sloop en 3 étapes</h3>
+  <div class="steps3"><div><b>1</b><h3 data-t="m1t">Essayez</h3><p data-t="m1">Faites la démonstration dans la page : envoyez des fichiers, puis récupérez-en un.</p></div><div><b>2</b><h3 data-t="m2t">Achetez Sloop</h3><p data-t="m2">Paiement sécurisé par Polar. Vous recevez par courriel votre reçu et le lien de téléchargement.</p></div><div><b>3</b><h3 data-t="m3t">Installez et connectez</h3><p data-t="m3">Ouvrez le fichier de votre système, puis reliez votre compte GitHub avec le bouton « Lien GitHub ».</p></div></div>
+</div></section>
+
+<style>
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start;margin-top:30px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--sh)}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.card li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.card li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.card .btn{margin-top:22px;width:100%}
+.inote{color:var(--muted);margin:16px 0 0;font-size:15px}
+.inst .shot{max-width:420px;justify-self:center}
+@media(max-width:860px){.inst{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="installer"><div class="wrap">
+  <p class="k" data-t="i_k">Installer</p><h2 data-t="i_t">Installez Sloop sur votre ordinateur</h2>
+  <p style="color:var(--muted);font-size:18px;max-width:60ch;margin:14px 0 0" data-t="i_lead">Un seul fichier à ouvrir. Il vous faut aussi Git et un compte GitHub, tous les deux gratuits.</p>
+  <div class="inst"><div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="a" aria-selected="true" data-t="tab_a">Windows</button><button type="button" role="tab" data-tab="i" aria-selected="false" data-t="tab_i">Mac</button><button type="button" role="tab" data-tab="c" aria-selected="false" data-t="tab_c">Linux</button></div>
+    <div class="card"><ol data-pane="a"><li data-t="a1">Installez Git depuis git-scm.com, en gardant les choix proposés.</li><li data-t="a2">Ouvrez Sloop-Windows.exe. Si Windows affiche un avertissement : « Informations complémentaires », puis « Exécuter quand même ».</li><li data-t="a3">Dans Sloop, cliquez sur « Lien GitHub » et connectez votre compte.</li></ol><ol data-pane="i" hidden><li data-t="i1">Installez Git et GitHub CLI (cli.github.com), puis tapez une seule fois « gh auth login » dans le Terminal pour vous connecter.</li><li data-t="i2">Décompressez le fichier de votre Mac : Apple Silicon pour les puces Apple, Intel pour les plus anciens.</li><li data-t="i3">Ouvrez Sloop une fois, puis allez dans Réglages Système, « Confidentialité et sécurité », et choisissez « Ouvrir quand même ».</li></ol><ol data-pane="c" hidden><li data-t="c1">Installez Git et GitHub CLI (cli.github.com), puis tapez une seule fois « gh auth login » dans un terminal pour vous connecter.</li><li data-t="c2">Décompressez Sloop-Linux.tar.gz.</li><li data-t="c3">Lancez le fichier Sloop. L’interface s’ouvre dans votre navigateur.</li></ol>
+      <a class="btn p" href="#prix" data-cart="sloop" data-t="cta">Acheter Sloop</a>
+      <p class="inote" data-t="i_note">L’avertissement au premier lancement apparaît parce que l’application n’est pas signée.</p></div>
+  </div>
+  <div class="shot"><img data-img="creer" src="img/sloop/creer-fr.webp" alt="" width="720" height="588" loading="lazy"></div></div>
+</div></section>
+
+<style>
+#questions details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 20px;margin-top:12px}
+#questions summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;list-style-position:outside}
+#questions details p{margin:0 0 18px;color:var(--muted)}
+.qa{max-width:820px;margin-top:26px}
+</style>
+<section class="sec" id="questions" style="padding-top:20px"><div class="wrap">
+  <h2 data-t="q_t">Questions fréquentes</h2><div class="qa"><details><summary data-t="q7">Combien coûte Sloop ?</summary><p data-t="a_7">4,99 $ CA, payés une seule fois, plus les taxes de votre région. Il n’y a pas d’abonnement.</p></details><details><summary data-t="q8">Puis-je essayer avant d’acheter ?</summary><p data-t="a_8">Oui, avec la démonstration dans la page. Elle montre l’envoi et la récupération, avec des fichiers d’exemple.</p></details><details><summary data-t="q1">Mes fichiers sont-ils en sécurité ?</summary><p data-t="a_1">Ils restent sur votre ordinateur et dans votre compte GitHub. Avec un dépôt privé, vous seul, et les personnes que vous invitez, pouvez les voir.</p></details><details><summary data-t="q2">Dois-je connaître Git ?</summary><p data-t="a_2">Non. Git doit être installé, mais Sloop s’occupe des commandes de tous les jours.</p></details><details><summary data-t="q3">Est-ce que ça fonctionne sans Internet ?</summary><p data-t="a_3">Vous pouvez enregistrer vos changements sans Internet avec « Enregistrer seulement ». L’envoi sur GitHub attend le retour du réseau.</p></details><details><summary data-t="q4">J’ai supprimé un fichier. Est-il perdu ?</summary><p data-t="a_4">Pas s’il avait déjà été enregistré avec Sloop ou Git : « Récupérer des fichiers disparus » le ramène. Un fichier jamais enregistré ne peut pas être retrouvé.</p></details><details><summary data-t="q5">Sloop fonctionne-t-il sur un téléphone ?</summary><p data-t="a_5">Non. Sloop est fait pour les ordinateurs Windows, Mac et Linux.</p></details><details><summary data-t="q6">Puis-je utiliser mes dépôts actuels ?</summary><p data-t="a_6">Oui. Ajoutez un dossier de votre ordinateur, ou copiez un dépôt GitHub à partir de son adresse.</p></details></div>
+</div></section>
+
+<style>
+.end{text-align:center;padding-block:64px}
+.end img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.end h2{font-size:clamp(30px,4vw,46px);margin:18px auto 8px;max-width:none}
+.end p{color:#c9d8ea;margin:0 0 26px;font-size:19px}
+.end .ctas{justify-content:center}
+footer{background:#081427;color:#9fb1c6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:22px}
+footer a{color:#c9d8ea}
+footer span{margin-inline-start:auto}
+</style>
+<section class="dark end"><div class="wrap">
+  <img src="img/sloop/icone.png" alt="Sloop"><h2 data-t="end_t">Vos fichiers ont le vent en poupe.</h2><p data-t="end">Essayez Sloop maintenant, dans la page.</p>
+  <div class="ctas"><a class="btn p" href="#prix" data-cart="sloop" data-t="cta">Acheter Sloop</a><a class="btn s demo" href="index.html#sloop" data-t="open">Essayer la démonstration</a></div>
+</div></section>
+<footer><div class="wrap"><a href="index.html" data-t="nav_all">Tous les logiciels</a><a href="sloop-confidentialite.html" id="privlink" data-t="priv">Politique de confidentialité</a><a href="#installer" id="guidelink" data-t="guide">Guide d’installation</a><a href="conditions.html" id="termslink" data-t="terms">Conditions de vente</a><span><a href="index.html" aria-label="Nordily" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="img/nordily/logo-blanc.svg" alt="Nordily" height="34" style="height:34px;width:auto;display:block">© 2026 Nordily</a></span></div></footer>
+
+<script>
+{
+const $ = i => document.getElementById(i), all = q => document.querySelectorAll(q);
+const T = {
+"fr": {
+"nav_f": "Fonctions",
+"nav_s": "Sécurité",
+"nav_p": "Prix",
+"nav_i": "Installer",
+"nav_q": "Questions",
+"nav_all": "Tous les logiciels",
+"cta": "Acheter Sloop",
+"open": "Essayer la démonstration",
+"h1": "Vos fichiers sur GitHub, en quelques clics.",
+"lead": "Sloop montre vos projets comme des dossiers Windows. Vous choisissez vos fichiers, vous dites ce que vous avez changé, et un bouton les enregistre et les envoie. Un fichier disparu se retrouve aussi facilement.",
+"t1": "Aucun serveur entre vous et GitHub",
+"t2": "Rien ne se supprime sans votre accord",
+"t3": "Windows, Mac et Linux",
+"sound": "Activer le son",
+"b1n": "0",
+"b1": "ligne de commande à taper au quotidien",
+"b2n": "3",
+"b2": "systèmes : Windows, Mac et Linux",
+"b3n": "2",
+"b3": "langues : français et anglais",
+"b4n": "1",
+"b4": "bouton pour tout synchroniser",
+"f_h": "Tout ce qu’il faut pour vos dépôts, dans une seule fenêtre",
+"f1t": "Comme l’Explorateur",
+"f1": "Dossiers, icônes, recherche, renommer, supprimer : vous connaissez déjà.",
+"f2t": "Envoyer en un bouton",
+"f2": "Cochez des fichiers seuls ou des dossiers entiers, écrivez un mot, envoyez.",
+"f3t": "Récupérer un fichier disparu",
+"f3": "Git garde une copie des fichiers déjà enregistrés. Sloop les liste et vous les rend.",
+"f4t": "Créer un dépôt",
+"f4": "Sur votre ordinateur et sur GitHub en même temps, privé ou public.",
+"f5t": "Synchroniser",
+"f5": "Au démarrage ou quand vous voulez : tous vos dépôts reçoivent la dernière version.",
+"f6t": "Vérifier le serveur",
+"f6": "Un doute ? Sloop compare avec GitHub et vous dit si tout y est.",
+"s1k": "Vos fichiers",
+"s1t": "Vos projets, rangés comme vos dossiers",
+"s1": "Chaque fichier indique s’il est à jour ou modifié. Vous savez d’un coup d’œil ce qu’il reste à envoyer.",
+"s2k": "Récupération",
+"s2t": "Un fichier a disparu ? Il revient.",
+"s2": "L’historique garde chaque version enregistrée. Sloop retrouve les fichiers supprimés, avec la date et la raison, et les remet en place.",
+"s3k": "Envoi",
+"s3t": "Voyez ce qui part avant de l’envoyer",
+"s3": "À gauche, les fichiers changés. À droite, ce qui a changé dans chacun. En bas, votre mot et le bouton.",
+"sample": "Captures réelles de Sloop, avec un projet d’exemple.",
+"sec_k": "Sécurité",
+"sec_t": "Vos fichiers vont chez vous, et nulle part ailleurs",
+"sec_1": "Sloop n’a aucun serveur. Vos fichiers passent directement de votre ordinateur à votre propre compte GitHub.",
+"sec_2": "Vous vous connectez par GitHub. Sloop utilise la connexion gardée par Git et n’enregistre jamais votre mot de passe ni votre jeton d’accès.",
+"sec_3": "L’interface s’ouvre dans votre navigateur, mais elle n’est accessible que depuis votre ordinateur.",
+"sec_4": "Important : seuls les fichiers déjà enregistrés avec Git peuvent être récupérés. Enregistrez souvent.",
+"sec_you": "Ce que vous faites : un clic",
+"sec_g": "L’équivalent en lignes de commande",
+"p_k": "Prix",
+"p_t": "Essayez la démonstration. Payez une seule fois.",
+"p_lead": "La démonstration se fait dans la page, sans rien installer. Si Sloop vous convient, un seul paiement suffit.",
+"p_trial": "Démonstration",
+"p_trial_n": "Gratuite",
+"p_tr1": "Envoi et récupération de fichiers d’exemple",
+"p_tr2": "Rien à installer, aucune inscription",
+"p_tr3": "Aucun de vos fichiers n’est lu",
+"p_trial_b": "Essayer la démonstration",
+"p_full": "Sloop complet",
+"p_once": "une seule fois, taxes en sus selon votre région",
+"p_f1": "Dépôts illimités",
+"p_f2": "Versions Windows, Mac et Linux",
+"p_f3": "En français et en anglais",
+"p_f4": "Paiement sécurisé par Polar",
+"p_buy": "Acheter maintenant",
+"p_pop": "Paiement unique",
+"m_t": "Obtenir Sloop en 3 étapes",
+"m1t": "Essayez",
+"m1": "Faites la démonstration dans la page : envoyez des fichiers, puis récupérez-en un.",
+"m2t": "Achetez Sloop",
+"m2": "Paiement sécurisé par Polar. Vous recevez par courriel votre reçu et le lien de téléchargement.",
+"m3t": "Installez et connectez",
+"m3": "Ouvrez le fichier de votre système, puis reliez votre compte GitHub avec le bouton « Lien GitHub ».",
+"i_k": "Installer",
+"i_t": "Installez Sloop sur votre ordinateur",
+"i_lead": "Un seul fichier à ouvrir. Il vous faut aussi Git et un compte GitHub, tous les deux gratuits.",
+"tab_a": "Windows",
+"tab_i": "Mac",
+"tab_c": "Linux",
+"a1": "Installez Git depuis git-scm.com, en gardant les choix proposés.",
+"a2": "Ouvrez Sloop-Windows.exe. Si Windows affiche un avertissement : « Informations complémentaires », puis « Exécuter quand même ».",
+"a3": "Dans Sloop, cliquez sur « Lien GitHub » et connectez votre compte.",
+"i1": "Installez Git et GitHub CLI (cli.github.com), puis tapez une seule fois « gh auth login » dans le Terminal pour vous connecter.",
+"i2": "Décompressez le fichier de votre Mac : Apple Silicon pour les puces Apple, Intel pour les plus anciens.",
+"i3": "Ouvrez Sloop une fois, puis allez dans Réglages Système, « Confidentialité et sécurité », et choisissez « Ouvrir quand même ».",
+"c1": "Installez Git et GitHub CLI (cli.github.com), puis tapez une seule fois « gh auth login » dans un terminal pour vous connecter.",
+"c2": "Décompressez Sloop-Linux.tar.gz.",
+"c3": "Lancez le fichier Sloop. L’interface s’ouvre dans votre navigateur.",
+"i_note": "L’avertissement au premier lancement apparaît parce que l’application n’est pas signée.",
+"q_t": "Questions fréquentes",
+"q7": "Combien coûte Sloop ?",
+"a_7": "{P}, payés une seule fois, plus les taxes de votre région. Il n’y a pas d’abonnement.",
+"q8": "Puis-je essayer avant d’acheter ?",
+"a_8": "Oui, avec la démonstration dans la page. Elle montre l’envoi et la récupération, avec des fichiers d’exemple.",
+"q1": "Mes fichiers sont-ils en sécurité ?",
+"a_1": "Ils restent sur votre ordinateur et dans votre compte GitHub. Avec un dépôt privé, vous seul, et les personnes que vous invitez, pouvez les voir.",
+"q2": "Dois-je connaître Git ?",
+"a_2": "Non. Git doit être installé, mais Sloop s’occupe des commandes de tous les jours.",
+"q3": "Est-ce que ça fonctionne sans Internet ?",
+"a_3": "Vous pouvez enregistrer vos changements sans Internet avec « Enregistrer seulement ». L’envoi sur GitHub attend le retour du réseau.",
+"q4": "J’ai supprimé un fichier. Est-il perdu ?",
+"a_4": "Pas s’il avait déjà été enregistré avec Sloop ou Git : « Récupérer des fichiers disparus » le ramène. Un fichier jamais enregistré ne peut pas être retrouvé.",
+"q5": "Sloop fonctionne-t-il sur un téléphone ?",
+"a_5": "Non. Sloop est fait pour les ordinateurs Windows, Mac et Linux.",
+"q6": "Puis-je utiliser mes dépôts actuels ?",
+"a_6": "Oui. Ajoutez un dossier de votre ordinateur, ou copiez un dépôt GitHub à partir de son adresse.",
+"end_t": "Vos fichiers ont le vent en poupe.",
+"end": "Essayez Sloop maintenant, dans la page.",
+"priv": "Politique de confidentialité",
+"guide": "Guide d’installation",
+"terms": "Conditions de vente",
+"soon": "Le paiement en ligne ouvre bientôt. D’ici là, essayez la démonstration."
+},
+"en": {
+"nav_f": "Features",
+"nav_s": "Security",
+"nav_p": "Pricing",
+"nav_i": "Install",
+"nav_q": "Questions",
+"nav_all": "All software",
+"cta": "Buy Sloop",
+"open": "Try the demo",
+"h1": "Your files on GitHub, in a few clicks.",
+"lead": "Sloop shows your projects like Windows folders. You choose your files, say what you changed, and one button saves and sends them. A missing file comes back just as easily.",
+"t1": "No server between you and GitHub",
+"t2": "Nothing is deleted without your OK",
+"t3": "Windows, Mac and Linux",
+"sound": "Turn sound on",
+"b1n": "0",
+"b1": "command lines to type day to day",
+"b2n": "3",
+"b2": "systems: Windows, Mac and Linux",
+"b3n": "2",
+"b3": "languages: French and English",
+"b4n": "1",
+"b4": "button to sync everything",
+"f_h": "Everything your repositories need, in one window",
+"f1t": "Just like Explorer",
+"f1": "Folders, icons, search, rename, delete: you already know it.",
+"f2t": "Send with one button",
+"f2": "Tick single files or whole folders, write a note, send.",
+"f3t": "Recover a missing file",
+"f3": "Git keeps a copy of files you have saved. Sloop lists them and gives them back.",
+"f4t": "Create a repository",
+"f4": "On your computer and on GitHub at once, private or public.",
+"f5t": "Sync",
+"f5": "At startup or whenever you like: all your repositories get the latest version.",
+"f6t": "Check the server",
+"f6": "Not sure? Sloop compares with GitHub and tells you if everything is there.",
+"s1k": "Your files",
+"s1t": "Your projects, laid out like your folders",
+"s1": "Each file shows whether it is up to date or modified. You see at a glance what is left to send.",
+"s2k": "Recovery",
+"s2t": "A file went missing? It comes back.",
+"s2": "The history keeps every saved version. Sloop finds deleted files, with the date and the reason, and puts them back.",
+"s3k": "Sending",
+"s3t": "See what is going out before you send it",
+"s3": "On the left, the changed files. On the right, what changed in each. At the bottom, your note and the button.",
+"sample": "Real Sloop screenshots, with a sample project.",
+"sec_k": "Security",
+"sec_t": "Your files go to your account, and nowhere else",
+"sec_1": "Sloop has no server. Your files go straight from your computer to your own GitHub account.",
+"sec_2": "You sign in through GitHub. Sloop uses the sign-in kept by Git and never stores your password or access token.",
+"sec_3": "The interface opens in your browser, but can only be reached from your computer.",
+"sec_4": "Important: only files already saved with Git can be recovered. Save often.",
+"sec_you": "What you do: one click",
+"sec_g": "The same thing in command lines",
+"p_k": "Pricing",
+"p_t": "Try the demo. Pay once.",
+"p_lead": "The demo runs in the page, with nothing to install. If Sloop suits you, a single payment is all it takes.",
+"p_trial": "Demo",
+"p_trial_n": "Free",
+"p_tr1": "Send and recover sample files",
+"p_tr2": "Nothing to install, no sign-up",
+"p_tr3": "None of your files are read",
+"p_trial_b": "Try the demo",
+"p_full": "Full Sloop",
+"p_once": "one time, plus taxes depending on your region",
+"p_f1": "Unlimited repositories",
+"p_f2": "Windows, Mac and Linux versions",
+"p_f3": "In French and English",
+"p_f4": "Secure payment by Polar",
+"p_buy": "Buy now",
+"p_pop": "One payment",
+"m_t": "Get Sloop in 3 steps",
+"m1t": "Try",
+"m1": "Run the demo in the page: send some files, then recover one.",
+"m2t": "Buy Sloop",
+"m2": "Secure payment by Polar. You get your receipt and the download link by email.",
+"m3t": "Install and connect",
+"m3": "Open the file for your system, then link your GitHub account with the “GitHub link” button.",
+"i_k": "Install",
+"i_t": "Install Sloop on your computer",
+"i_lead": "A single file to open. You also need Git and a GitHub account, both free.",
+"tab_a": "Windows",
+"tab_i": "Mac",
+"tab_c": "Linux",
+"a1": "Install Git from git-scm.com, keeping the suggested options.",
+"a2": "Open Sloop-Windows.exe. If Windows shows a warning: “More info”, then “Run anyway”.",
+"a3": "In Sloop, click “GitHub link” and connect your account.",
+"i1": "Install Git and GitHub CLI (cli.github.com), then type “gh auth login” once in Terminal to sign in.",
+"i2": "Unzip the file for your Mac: Apple Silicon for Apple chips, Intel for older ones.",
+"i3": "Open Sloop once, then go to System Settings, “Privacy & Security”, and choose “Open Anyway”.",
+"c1": "Install Git and GitHub CLI (cli.github.com), then type “gh auth login” once in a terminal to sign in.",
+"c2": "Extract Sloop-Linux.tar.gz.",
+"c3": "Run the Sloop file. The interface opens in your browser.",
+"i_note": "The warning on first launch appears because the app is not signed.",
+"q_t": "Frequently asked questions",
+"q7": "How much does Sloop cost?",
+"a_7": "{P}, paid once, plus your region’s taxes. There is no subscription.",
+"q8": "Can I try before buying?",
+"a_8": "Yes, with the demo in the page. It shows sending and recovery, with sample files.",
+"q1": "Are my files safe?",
+"a_1": "They stay on your computer and in your GitHub account. With a private repository, only you and the people you invite can see them.",
+"q2": "Do I need to know Git?",
+"a_2": "No. Git must be installed, but Sloop takes care of the everyday commands.",
+"q3": "Does it work offline?",
+"a_3": "You can save your changes offline with “Save only”. Sending to GitHub waits until you are back online.",
+"q4": "I deleted a file. Is it lost?",
+"a_4": "Not if it had already been saved with Sloop or Git: “Recover missing files” brings it back. A file that was never saved can’t be found.",
+"q5": "Does Sloop work on a phone?",
+"a_5": "No. Sloop is made for Windows, Mac and Linux computers.",
+"q6": "Can I use my existing repositories?",
+"a_6": "Yes. Add a folder from your computer, or copy a GitHub repository from its address.",
+"end_t": "Smooth sailing for your files.",
+"end": "Try Sloop now, in the page.",
+"priv": "Privacy policy",
+"guide": "Installation guide",
+"terms": "Terms of sale",
+"soon": "Online payment opens soon. Until then, try the demo."
+},
+"es": {
+"nav_f": "Funciones",
+"nav_s": "Seguridad",
+"nav_p": "Precio",
+"nav_i": "Instalar",
+"nav_q": "Preguntas",
+"nav_all": "Todos los programas",
+"cta": "Comprar Sloop",
+"open": "Probar la demostración",
+"h1": "Sus archivos en GitHub, en pocos clics.",
+"lead": "Sloop muestra sus proyectos como carpetas de Windows. Usted elige los archivos, dice qué cambió y un botón los guarda y los envía. Un archivo desaparecido vuelve con la misma facilidad.",
+"t1": "Ningún servidor entre usted y GitHub",
+"t2": "Nada se elimina sin su confirmación",
+"t3": "Windows, Mac y Linux",
+"sound": "Activar el sonido",
+"b1n": "0",
+"b1": "líneas de comandos que escribir a diario",
+"b2n": "3",
+"b2": "sistemas: Windows, Mac y Linux",
+"b3n": "2",
+"b3": "idiomas: francés e inglés",
+"b4n": "1",
+"b4": "botón para sincronizarlo todo",
+"f_h": "Todo lo que necesitan sus repositorios, en una sola ventana",
+"f1t": "Como el Explorador",
+"f1": "Carpetas, iconos, búsqueda, renombrar, eliminar: ya lo conoce.",
+"f2t": "Enviar con un botón",
+"f2": "Marque archivos sueltos o carpetas enteras, escriba una nota y envíe.",
+"f3t": "Recuperar un archivo desaparecido",
+"f3": "Git guarda una copia de los archivos ya guardados. Sloop los muestra y se los devuelve.",
+"f4t": "Crear un repositorio",
+"f4": "En su computadora y en GitHub a la vez, privado o público.",
+"f5t": "Sincronizar",
+"f5": "Al iniciar o cuando quiera: todos sus repositorios reciben la última versión.",
+"f6t": "Comprobar el servidor",
+"f6": "¿Dudas? Sloop compara con GitHub y le dice si todo está allí.",
+"s1k": "Sus archivos",
+"s1t": "Sus proyectos, ordenados como sus carpetas",
+"s1": "Cada archivo indica si está al día o modificado. De un vistazo sabe qué falta por enviar.",
+"s2k": "Recuperación",
+"s2t": "¿Desapareció un archivo? Vuelve.",
+"s2": "El historial guarda cada versión. Sloop encuentra los archivos eliminados, con la fecha y el motivo, y los devuelve a su sitio.",
+"s3k": "Envío",
+"s3t": "Vea lo que sale antes de enviarlo",
+"s3": "A la izquierda, los archivos modificados. A la derecha, qué cambió en cada uno. Abajo, su nota y el botón.",
+"sample": "Capturas reales de Sloop, en inglés, con un proyecto de ejemplo.",
+"sec_k": "Seguridad",
+"sec_t": "Sus archivos van a su cuenta y a ningún otro lugar",
+"sec_1": "Sloop no tiene servidor. Sus archivos van directamente de su computadora a su propia cuenta de GitHub.",
+"sec_2": "Usted inicia sesión en GitHub. Sloop usa la conexión que guarda Git y nunca almacena su contraseña ni su token.",
+"sec_3": "La interfaz se abre en su navegador, pero solo es accesible desde su computadora.",
+"sec_4": "Importante: solo se pueden recuperar los archivos ya guardados con Git. Guarde a menudo.",
+"sec_you": "Lo que usted hace: un clic",
+"sec_g": "Lo mismo en líneas de comandos",
+"p_k": "Precio",
+"p_t": "Pruebe la demostración. Pague una sola vez.",
+"p_lead": "La demostración funciona en la página, sin instalar nada. Si Sloop le conviene, basta un solo pago.",
+"p_trial": "Demostración",
+"p_trial_n": "Gratis",
+"p_tr1": "Envío y recuperación de archivos de ejemplo",
+"p_tr2": "Nada que instalar, sin registro",
+"p_tr3": "No se lee ninguno de sus archivos",
+"p_trial_b": "Probar la demostración",
+"p_full": "Sloop completo",
+"p_once": "un solo pago, más impuestos según su región",
+"p_f1": "Repositorios ilimitados",
+"p_f2": "Versiones para Windows, Mac y Linux",
+"p_f3": "En francés y en inglés",
+"p_f4": "Pago seguro con Polar",
+"p_buy": "Comprar ahora",
+"p_pop": "Pago único",
+"m_t": "Obtener Sloop en 3 pasos",
+"m1t": "Pruebe",
+"m1": "Haga la demostración en la página: envíe archivos y luego recupere uno.",
+"m2t": "Compre Sloop",
+"m2": "Pago seguro con Polar. Recibe por correo su recibo y el enlace de descarga.",
+"m3t": "Instale y conecte",
+"m3": "Abra el archivo de su sistema y conecte su cuenta de GitHub con el botón «GitHub link».",
+"i_k": "Instalar",
+"i_t": "Instale Sloop en su computadora",
+"i_lead": "Un solo archivo que abrir. También necesita Git y una cuenta de GitHub, ambos gratuitos.",
+"tab_a": "Windows",
+"tab_i": "Mac",
+"tab_c": "Linux",
+"a1": "Instale Git desde git-scm.com con las opciones propuestas.",
+"a2": "Abra Sloop-Windows.exe. Si Windows muestra un aviso: «Más información» y luego «Ejecutar de todas formas».",
+"a3": "En Sloop, haga clic en «GitHub link» y conecte su cuenta.",
+"i1": "Instale Git y GitHub CLI (cli.github.com) y escriba una sola vez «gh auth login» en la Terminal para conectarse.",
+"i2": "Descomprima el archivo de su Mac: Apple Silicon para los chips de Apple, Intel para los más antiguos.",
+"i3": "Abra Sloop una vez, luego vaya a Ajustes del Sistema, «Privacidad y seguridad», y elija «Abrir igualmente».",
+"c1": "Instale Git y GitHub CLI (cli.github.com) y escriba una sola vez «gh auth login» en una terminal para conectarse.",
+"c2": "Descomprima Sloop-Linux.tar.gz.",
+"c3": "Ejecute el archivo Sloop. La interfaz se abre en su navegador.",
+"i_note": "El aviso del primer inicio aparece porque la aplicación no está firmada.",
+"q_t": "Preguntas frecuentes",
+"q7": "¿Cuánto cuesta Sloop?",
+"a_7": "{P}, pagados una sola vez, más los impuestos de su región. No hay suscripción.",
+"q8": "¿Puedo probar antes de comprar?",
+"a_8": "Sí, con la demostración en la página. Muestra el envío y la recuperación con archivos de ejemplo.",
+"q1": "¿Mis archivos están seguros?",
+"a_1": "Se quedan en su computadora y en su cuenta de GitHub. Con un repositorio privado, solo los ven usted y las personas que invite.",
+"q2": "¿Debo conocer Git?",
+"a_2": "No. Git debe estar instalado, pero Sloop se ocupa de los comandos de cada día.",
+"q3": "¿Funciona sin Internet?",
+"a_3": "Puede guardar sus cambios sin Internet con «Save only». El envío a GitHub espera a que vuelva la conexión.",
+"q4": "Eliminé un archivo. ¿Se perdió?",
+"a_4": "No, si ya se había guardado con Sloop o Git: «Recover missing files» lo devuelve. Un archivo que nunca se guardó no se puede recuperar.",
+"q5": "¿Sloop funciona en un teléfono?",
+"a_5": "No. Sloop está hecho para computadoras Windows, Mac y Linux.",
+"q6": "¿Puedo usar mis repositorios actuales?",
+"a_6": "Sí. Añada una carpeta de su computadora o copie un repositorio de GitHub desde su dirección.",
+"end_t": "Sus archivos van viento en popa.",
+"end": "Pruebe Sloop ahora, en la página.",
+"priv": "Política de privacidad",
+"guide": "Guía de instalación",
+"terms": "Condiciones de venta",
+"soon": "El pago en línea abrirá pronto. Mientras tanto, pruebe la demostración."
+}
+};
+const C = {"fr": ["accueil.html contact.html photo-ete.png", "Ajoute la page contact"], "en": ["home.html contact.html summer-photo.png", "Add the contact page"], "es": ["inicio.html contacto.html foto-verano.png", "Añade la página de contacto"]};
+const S = (window.BOUTIQUE || {}).sloop || {}, pay = /^https:\/\//.test(S.achatUrl || '') ? S.achatUrl : '';
+const pick = () => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (T[q]) return q;
+  try { const s = localStorage.getItem('gardo-site-lang'); if (T[s]) return s; } catch (e) {}
+  const n = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+  return T[n] ? n : 'fr';
+};
+const vid = $('vid');
+function setLang(L){
+  document.documentElement.lang = L;
+  const price = prixBoutique(S.prix, L), u = L === 'fr' ? 'fr' : 'en'; // Sloop itself is in French and English
+  for (const e of all('[data-t]')) { const v = T[L][e.dataset.t]; if (v != null) e.textContent = v.replace('{P}', price); }
+  for (const e of all('[data-img]')) e.src = 'img/sloop/' + e.dataset.img + '-' + u + '.webp';
+  for (const b of all('.lang button')) b.setAttribute('aria-pressed', b.dataset.l === L);
+  for (const a of all('.demo')) a.href = 'index.html?lang=' + L + '#sloop';
+  $('price').textContent = price;
+  $('cipher').textContent = 'git add -- ' + C[L][0] + '\ngit commit -m "' + C[L][1] + '"\ngit push';
+  $('privlink').href = 'sloop-confidentialite.html?lang=' + L;
+  $('termslink').href = 'conditions.html?lang=' + L;
+  const src = 'videos/sloop-' + L + '.mp4';
+  if (!vid.src.endsWith(src)) { vid.poster = 'img/sloop/fichiers-' + u + '.webp'; vid.src = src; vid.play().catch(() => {}); }
+  try { localStorage.setItem('gardo-site-lang', L); } catch (e) {}
+}
+for (const b of all('.lang button')) b.addEventListener('click', () => setLang(b.dataset.l));
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) { vid.autoplay = false; vid.controls = true; }
+$('snd').addEventListener('click', () => {
+  vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); }
+  $('snd').style.opacity = vid.muted ? 1 : .55;
+});
+for (const b of all('.tabs button')) b.addEventListener('click', () => {
+  for (const x of all('.tabs button')) x.setAttribute('aria-selected', x === b);
+  for (const p of all('[data-pane]')) p.hidden = p.dataset.pane !== b.dataset.tab;
+});
+const ua = navigator.userAgent, sys = /Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'i' : /Linux/.test(ua) && !/Android/.test(ua) ? 'c' : 'a';
+document.querySelector(`.tabs button[data-tab="${sys}"]`).click();
+for (const a of all('.buylink')) {
+  if (pay) { a.href = pay; a.target = '_blank'; a.rel = 'noopener'; }
+  else a.addEventListener('click', e => { e.preventDefault(); $('soon').hidden = false; });
+}
+setLang(pick());
+}
+</script>
+<script src="panier.js"></script>
+</body>
+</html>

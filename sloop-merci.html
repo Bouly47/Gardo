@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merci, Sloop</title>
+<meta name="claude:search" content="Thank-you page shown after buying Sloop, with the steps to download and install it, in French, English and Spanish.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="img/sloop/icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f3f6fa;--panel:#fff;--ink:#0f1f33;--muted:#55657a;--line:#e1e7ef;--blue:#1f5ad6;--ok:#16794a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--ok:#7fe0a8}}
+:root[data-theme=dark]{--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--ok:#7fe0a8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(160deg,#0b1f3a,#123462);color:#fff}
+header .w{display:flex;align-items:center;gap:12px;min-height:64px}
+.w{max-width:820px;margin:0 auto;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}.logo img{width:34px;height:34px;border-radius:10px}
+.lang{margin-inline-start:auto;display:flex;border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:#c9d8ea;font:600 14px Inter,system-ui,sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1f3a}
+main{padding-block:40px 60px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:21px;margin:28px 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+ol li{counter-increment:s;position:relative;padding-inline-start:48px;min-height:34px;padding-top:4px}
+ol li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;background:linear-gradient(180deg,#2a66e3,#1d52c7);color:#fff;margin-top:22px}
+.ok{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;margin-bottom:16px}.ok svg{width:34px;height:34px}
+p{margin:0 0 10px}.muted{color:var(--muted)}
+.card>h2:first-child{margin-top:0}
+.fill{background:#fff3c4;color:#5c4300;padding:0 4px;border-radius:4px}
+a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="sloop.html"><img src="img/sloop/icone.png" alt="">Sloop</a><div class="lang"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div></div></header>
+<main class="w"><h1 data-t="h">Merci pour votre achat !</h1><p class="muted" data-t="lead">Votre paiement est confirmé. Il reste à installer Sloop.</p><div class="card" data-t="b"><ol><li>Ouvrez le courriel de <b>Polar</b> : il contient votre reçu et le lien de téléchargement.</li><li>Téléchargez le fichier de votre système : Windows, Mac ou Linux.</li><li>Suivez les <a href="sloop.html#installer">étapes d’installation</a>.</li></ol><p>Courriel introuvable ? Regardez dans les indésirables, ou ouvrez <a href="https://polar.sh/nordily/portal" target="_blank" rel="noopener">Mes commandes Polar</a>.</p></div></main>
+<footer class="w"><a href="sloop.html" data-t="home">Retour à Sloop</a> <span>© 2026 Nordily</span></footer>
+<script>
+{
+const T = {"fr": {"h": "Merci pour votre achat !", "lead": "Votre paiement est confirmé. Il reste à installer Sloop.", "b": "<ol><li>Ouvrez le courriel de <b>Polar</b> : il contient votre reçu et le lien de téléchargement.</li><li>Téléchargez le fichier de votre système : Windows, Mac ou Linux.</li><li>Suivez les <a href=\"sloop.html#installer\">étapes d’installation</a>.</li></ol><p>Courriel introuvable ? Regardez dans les indésirables, ou ouvrez <a href=\"https://polar.sh/nordily/portal\" target=\"_blank\" rel=\"noopener\">Mes commandes Polar</a>.</p>", "home": "Retour à Sloop"}, "en": {"h": "Thank you for your purchase!", "lead": "Your payment is confirmed. All that is left is to install Sloop.", "b": "<ol><li>Open the email from <b>Polar</b>: it has your receipt and the download link.</li><li>Download the file for your system: Windows, Mac or Linux.</li><li>Follow the <a href=\"sloop.html?lang=en#installer\">installation steps</a>.</li></ol><p>Can’t find the email? Check your spam folder, or open <a href=\"https://polar.sh/nordily/portal\" target=\"_blank\" rel=\"noopener\">My Polar orders</a>.</p>", "home": "Back to Sloop"}, "es": {"h": "¡Gracias por su compra!", "lead": "Su pago está confirmado. Solo falta instalar Sloop.", "b": "<ol><li>Abra el correo de <b>Polar</b>: contiene su recibo y el enlace de descarga.</li><li>Descargue el archivo de su sistema: Windows, Mac o Linux.</li><li>Siga los <a href=\"sloop.html?lang=es#installer\">pasos de instalación</a>.</li></ol><p>¿No encuentra el correo? Mire en la carpeta de spam o abra <a href=\"https://polar.sh/nordily/portal\" target=\"_blank\" rel=\"noopener\">Mis pedidos de Polar</a>.</p>", "home": "Volver a Sloop"}};
+const pick = () => { const q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) return q; try { const s = localStorage.getItem('gardo-site-lang'); if (s && T[s]) return s; } catch (e) {} const n = (navigator.language || 'fr').slice(0, 2); return T[n] ? n : 'fr'; };
+function setLang(L){
+  document.documentElement.lang = L;
+  for (const e of document.querySelectorAll('[data-t]')) { const v = T[L][e.dataset.t]; if (v != null) e.innerHTML = v; }
+  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', b.dataset.l === L);
+  for (const a of document.querySelectorAll('.openapp')) a.href = 'app/?lang=' + L;
+  try { localStorage.setItem('gardo-site-lang', L); } catch (e) {}
+}
+for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.l));
+setLang(pick());
+}
+</script>
+</body>
+</html>
