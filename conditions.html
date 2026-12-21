@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conditions de vente · Gardo</title>
+<meta name="claude:search" content="Gardo's terms of sale: free 30-day trial, one-time CA$20 licence sold through Lemon Squeezy, refunds and data, in French, English and Spanish.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="img/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f3f6fa;--panel:#fff;--ink:#0f1f33;--muted:#55657a;--line:#e1e7ef;--blue:#1f5ad6;--ok:#16794a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--ok:#7fe0a8}}
+:root[data-theme=dark]{--bg:#081627;--panel:#0f2238;--ink:#eef3f9;--muted:#9fb1c6;--line:#1f3550;--ok:#7fe0a8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(160deg,#0b1f3a,#123462);color:#fff}
+header .w{display:flex;align-items:center;gap:12px;min-height:64px}
+.w{max-width:820px;margin:0 auto;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}.logo img{width:34px;height:34px;border-radius:10px}
+.lang{margin-inline-start:auto;display:flex;border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:#c9d8ea;font:600 14px Inter,system-ui,sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1f3a}
+main{padding-block:40px 60px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:21px;margin:28px 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+ol li{counter-increment:s;position:relative;padding-inline-start:48px;min-height:34px;padding-top:4px}
+ol li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;background:linear-gradient(180deg,#2a66e3,#1d52c7);color:#fff;margin-top:22px}
+.ok{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;margin-bottom:16px}.ok svg{width:34px;height:34px}
+p{margin:0 0 10px}.muted{color:var(--muted)}
+.card>h2:first-child{margin-top:0}
+.fill{background:#fff3c4;color:#5c4300;padding:0 4px;border-radius:4px}
+a{color:var(--blue)}
+footer{color:var(--muted);font-size:14px;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="index.html"><img src="img/icon.png" alt="">Gardo</a><div class="lang"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div></div></header>
+<main class="w"><h1 data-t="h">Conditions de vente</h1><p class="muted" data-t="lead">Dernière mise à jour : <span class="fill">[date]</span></p><div class="card" data-t="b"><h2>Le produit</h2><p>Gardo est une application d'inventaire d'équipements qui s'installe depuis un navigateur. Elle est offerte par <span class="fill">[votre nom ou celui de votre entreprise]</span>.</p>
+<h2>Essai gratuit</h2><p>Gardo peut être essayé gratuitement pendant 30 jours, sans carte de crédit. À la fin de l'essai, vos fiches restent visibles et exportables ; l'ajout et la modification demandent une licence.</p>
+<h2>Prix et paiement</h2><p>La licence coûte 20 $ CA, payés une seule fois, plus les taxes applicables selon votre région. Le paiement est traité par Lemon Squeezy, qui agit comme revendeur officiel (« Merchant of Record ») : il encaisse le paiement, perçoit les taxes et vous envoie le reçu. Nous ne voyons jamais vos données de carte.</p>
+<h2>Licence</h2><p>Après l'achat, vous recevez une clé de licence par courriel. Elle active Gardo sur votre compte, sur vos appareils personnels. La clé est personnelle et ne doit pas être partagée.</p>
+<h2>Remboursement</h2><p>Si Gardo ne vous convient pas, vous pouvez demander un remboursement dans les <span class="fill">[nombre]</span> jours suivant l'achat, en écrivant à <span class="fill">[votre courriel]</span>. La clé est alors désactivée.</p>
+<h2>Vos données</h2><p>Gardo n'a aucun serveur : votre inventaire reste dans votre Google Drive ou sur votre appareil. Voir la <a href="app/confidentialite.html">politique de confidentialité</a>.</p>
+<h2>Nous joindre</h2><p><span class="fill">[votre courriel]</span></p></div></main>
+<footer class="w"><a href="index.html" data-t="home">Retour au site</a></footer>
+<script>
+{
+const T = {"fr": {"h": "Conditions de vente", "lead": "Dernière mise à jour : <span class=\"fill\">[date]</span>", "b": "<h2>Le produit</h2><p>Gardo est une application d'inventaire d'équipements qui s'installe depuis un navigateur. Elle est offerte par <span class=\"fill\">[votre nom ou celui de votre entreprise]</span>.</p>\n<h2>Essai gratuit</h2><p>Gardo peut être essayé gratuitement pendant 30 jours, sans carte de crédit. À la fin de l'essai, vos fiches restent visibles et exportables ; l'ajout et la modification demandent une licence.</p>\n<h2>Prix et paiement</h2><p>La licence coûte 20 $ CA, payés une seule fois, plus les taxes applicables selon votre région. Le paiement est traité par Lemon Squeezy, qui agit comme revendeur officiel (« Merchant of Record ») : il encaisse le paiement, perçoit les taxes et vous envoie le reçu. Nous ne voyons jamais vos données de carte.</p>\n<h2>Licence</h2><p>Après l'achat, vous recevez une clé de licence par courriel. Elle active Gardo sur votre compte, sur vos appareils personnels. La clé est personnelle et ne doit pas être partagée.</p>\n<h2>Remboursement</h2><p>Si Gardo ne vous convient pas, vous pouvez demander un remboursement dans les <span class=\"fill\">[nombre]</span> jours suivant l'achat, en écrivant à <span class=\"fill\">[votre courriel]</span>. La clé est alors désactivée.</p>\n<h2>Vos données</h2><p>Gardo n'a aucun serveur : votre inventaire reste dans votre Google Drive ou sur votre appareil. Voir la <a href=\"app/confidentialite.html\">politique de confidentialité</a>.</p>\n<h2>Nous joindre</h2><p><span class=\"fill\">[votre courriel]</span></p>", "home": "Retour au site"}, "en": {"h": "Terms of sale", "lead": "Last updated: <span class=\"fill\">[date]</span>", "b": "<h2>The product</h2><p>Gardo is an equipment inventory app installed from a browser. It is offered by <span class=\"fill\">[your name or your company’s]</span>.</p>\n<h2>Free trial</h2><p>Gardo can be tried free for 30 days, with no credit card. When the trial ends, your items stay visible and exportable; adding and editing require a licence.</p>\n<h2>Price and payment</h2><p>The licence costs CA$20, paid once, plus applicable taxes for your region. Payment is processed by Lemon Squeezy, acting as Merchant of Record: it collects the payment, handles taxes and sends your receipt. We never see your card details.</p>\n<h2>Licence</h2><p>After purchase, you receive a licence key by email. It activates Gardo on your account, on your personal devices. The key is personal and must not be shared.</p>\n<h2>Refunds</h2><p>If Gardo isn’t right for you, you can ask for a refund within <span class=\"fill\">[number]</span> days of purchase by writing to <span class=\"fill\">[your email]</span>. The key is then disabled.</p>\n<h2>Your data</h2><p>Gardo has no server: your inventory stays in your Google Drive or on your device. See the <a href=\"app/confidentialite.html#en\">privacy policy</a>.</p>\n<h2>Contact</h2><p><span class=\"fill\">[your email]</span></p>", "home": "Back to the site"}, "es": {"h": "Condiciones de venta", "lead": "Última actualización: <span class=\"fill\">[fecha]</span>", "b": "<h2>El producto</h2><p>Gardo es una aplicación de inventario de equipos que se instala desde un navegador. La ofrece <span class=\"fill\">[su nombre o el de su empresa]</span>.</p>\n<h2>Prueba gratuita</h2><p>Gardo puede probarse gratis durante 30 días, sin tarjeta de crédito. Al terminar la prueba, sus fichas siguen visibles y exportables; añadir y modificar requiere una licencia.</p>\n<h2>Precio y pago</h2><p>La licencia cuesta 20 $ CA, pagados una sola vez, más los impuestos aplicables en su región. El pago lo procesa Lemon Squeezy, que actúa como revendedor oficial («Merchant of Record»): cobra el pago, gestiona los impuestos y le envía el recibo. Nunca vemos los datos de su tarjeta.</p>\n<h2>Licencia</h2><p>Después de la compra, recibe una clave de licencia por correo. Activa Gardo en su cuenta, en sus dispositivos personales. La clave es personal y no debe compartirse.</p>\n<h2>Reembolsos</h2><p>Si Gardo no le conviene, puede pedir un reembolso en los <span class=\"fill\">[número]</span> días siguientes a la compra, escribiendo a <span class=\"fill\">[su correo]</span>. La clave se desactiva entonces.</p>\n<h2>Sus datos</h2><p>Gardo no tiene ningún servidor: su inventario se queda en su Google Drive o en su dispositivo. Vea la <a href=\"app/confidentialite.html#es\">política de privacidad</a>.</p>\n<h2>Contacto</h2><p><span class=\"fill\">[su correo]</span></p>", "home": "Volver al sitio"}};
+const pick = () => { const q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) return q; try { const s = localStorage.getItem('gardo-site-lang'); if (s && T[s]) return s; } catch (e) {} const n = (navigator.language || 'fr').slice(0, 2); return T[n] ? n : 'fr'; };
+function setLang(L){
+  document.documentElement.lang = L;
+  for (const e of document.querySelectorAll('[data-t]')) { const v = T[L][e.dataset.t]; if (v != null) e.innerHTML = v; }
+  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', b.dataset.l === L);
+  for (const a of document.querySelectorAll('.openapp')) a.href = 'app/?lang=' + L;
+  try { localStorage.setItem('gardo-site-lang', L); } catch (e) {}
+}
+for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.l));
+setLang(pick());
+}
+</script>
+</body>
+</html>
